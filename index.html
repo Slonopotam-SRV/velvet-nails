@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Velvet Nails, Экибастуз</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="description" content="Маникюр, гель-лак, наращивание и педикюр в Экибастузе. Запись по телефону.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600;800&display=swap">
 <style>
@@ -13,12 +16,18 @@ body{margin:0;font-family:Manrope,Arial,sans-serif;background:var(--bg);color:va
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 header .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:24px;padding-bottom:24px}
-.logo{font-family:'Cormorant Garamond', Georgia, serif;font-weight:600;font-size:30px;letter-spacing:1px}
+.logo{line-height:0;font-family:'Cormorant Garamond', Georgia, serif;font-weight:600;font-size:30px;letter-spacing:1px}
+.logo img{display:block;height:76px;width:auto}
+@media(max-width:700px){.logo img{height:60px}}
 nav{display:flex;flex-wrap:wrap;gap:24px;font-weight:600}
-.hero{position:relative;display:flex;align-items:center;min-height:560px;padding:96px 0 120px;background:linear-gradient(90deg,rgba(15,13,12,.95) 0%,rgba(15,13,12,.8) 45%,rgba(15,13,12,.2) 100%),url(photos/hero.jpg) right center/cover no-repeat}
+.hero{position:relative;display:flex;align-items:center;min-height:560px;padding:96px 0 120px;background:linear-gradient(to top,#171412 0,rgba(23,20,18,.85) 60px,rgba(23,20,18,0) 220px),linear-gradient(90deg,rgba(15,13,12,.95) 0%,rgba(15,13,12,.8) 45%,rgba(15,13,12,.2) 100%),url(photos/hero.jpg) right center/cover no-repeat}
 .hero .wrap{width:100%}
+.hero::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#A67C25,#F0D98F 50%,#A67C25);z-index:1}
+#about,#reviews{position:relative}
+#about::before,#reviews::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#A67C25,#F0D98F 50%,#A67C25)}
 .hero p.top{margin:0 0 12px;font-weight:600;color:var(--accent)}
-h1{margin:0;font-family:'Cormorant Garamond', Georgia, serif;font-size:clamp(40px,7vw,76px);line-height:1.1;font-weight:600;max-width:760px}
+h1{margin:0;font-family:'Cormorant Garamond', Georgia, serif;font-size:clamp(34px,5.2vw,64px);line-height:1.12;font-weight:600;text-shadow:0 2px 24px rgba(0,0,0,.65)}
+@media(min-width:701px){h1 .l{display:block}}
 .hero p.lead{margin:24px 0 32px;font-size:18px;max-width:560px;color:var(--muted)}
 .btn{display:inline-block;padding:16px 32px;background:var(--accent);color:#0F0D0C;font-weight:600;text-decoration:none;border-radius:2px;transition:transform .25s,box-shadow .25s,background .25s}
 .btn:hover{transform:translateY(-2px);background:#D8B25C;box-shadow:0 8px 24px rgba(201,162,75,.35)}
@@ -45,33 +54,37 @@ html{scroll-behavior:smooth}
 nav a{position:relative;text-decoration:none;padding:4px 0}
 nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
 nav a:hover::after{transform:scaleX(1)}
+nav a{transition:color .25s,text-shadow .25s}
+nav a:hover{color:var(--accent);text-shadow:0 0 10px rgba(201,162,75,.65),0 0 22px rgba(201,162,75,.35)}
 .card{transition:transform .35s ease}
 .card:hover{transform:translateY(-6px)}
-.card .ph{transition:border-color .3s}
-.card:hover .ph{border-color:var(--accent)}
+.card .ph{transition:border-color .3s,box-shadow .4s}
+.card:hover .ph{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 32px rgba(201,162,75,.45)}
+.card .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(201,162,75,.28),transparent 55%);opacity:0;transition:opacity .4s;pointer-events:none}
+.card:hover .ph::after{opacity:1}
 .card .ph img{transition:transform .6s ease}
 .card:hover .ph img{transform:scale(1.06)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
-.wa{position:fixed;right:24px;bottom:24px;z-index:50;width:60px;height:60px;border-radius:50%;background:var(--accent);color:#0F0D0C;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .25s}
-.wa:hover{transform:scale(1.08)}
+.wa{position:fixed;right:24px;bottom:24px;z-index:50;width:60px;height:60px;border-radius:50%;background:var(--accent);color:#0F0D0C;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .25s,box-shadow .3s}
+.wa:hover{transform:scale(1.08);box-shadow:0 0 0 2px rgba(240,217,143,.55),0 0 26px rgba(201,162,75,.85),0 0 60px rgba(201,162,75,.45)}
 .wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
-@media(max-width:700px){.hero{min-height:480px;padding:72px 0 88px;background:linear-gradient(rgba(15,13,12,.82),rgba(15,13,12,.88)),url(photos/hero.jpg) 70% center/cover no-repeat}.wa{right:16px;bottom:16px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.wa::before{animation:none}.card,.card .ph img,.btn{transition:none}}
+@media(max-width:700px){.hero{min-height:480px;padding:72px 0 88px;background:linear-gradient(to top,#171412 0,rgba(23,20,18,.85) 60px,rgba(23,20,18,0) 220px),linear-gradient(rgba(15,13,12,.82),rgba(15,13,12,.88)),url(photos/hero.jpg) 70% center/cover no-repeat}.wa{right:16px;bottom:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.wa::before{animation:none}.card,.card .ph,.card .ph::after,.card .ph img,.btn,.wa{transition:none}}
 footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
-<div class="logo">Velvet Nails</div>
+<a class="logo" href="#" aria-label="Velvet Nails, на главную"><img src="logo.svg" alt="Velvet Nails" height="76"></a>
 <nav><a href="#services">Услуги</a><a href="#about">О студии</a><a href="#contacts">Контакты</a></nav>
 </div></header>
 
 <main>
 <section class="hero"><div class="wrap">
 <p class="top">Маникюр и педикюр в Экибастузе</p>
-<h1>Аккуратные ногти, о которых не нужно думать неделями</h1>
+<h1><span class="l">Аккуратные ногти,</span> <span class="l">о которых не нужно думать неделями</span></h1>
 <p class="lead">Стерильные инструменты, качественные материалы и мастера, которые слушают ваши пожелания.</p>
 <a class="btn" href="tel:+77000000000">Записаться: +7 (700) 000-00-00</a>
 </div></section>
