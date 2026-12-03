@@ -82,13 +82,50 @@ nav a:hover{color:var(--accent);text-shadow:0 0 10px rgba(201,162,75,.65),0 0 22
 @keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
 @media(max-width:700px){.hero{min-height:480px;padding:72px 0 88px;background:linear-gradient(to top,#3A222D 0,rgba(58,34,45,.85) 60px,rgba(58,34,45,0) 220px),linear-gradient(rgba(43,24,32,.82),rgba(43,24,32,.88)),url(photos/hero.jpg) 70% center/cover no-repeat}.wa{right:16px;bottom:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.wa::before{animation:none}.card,.card .ph,.card .ph::after,.card .ph img,.btn,.wa{transition:none}}
+#booking{position:relative}
+#booking::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#A67C25,#F0D98F 50%,#A67C25)}
+.bk-lead{margin:-16px 0 32px;color:var(--muted);max-width:620px}
+.bk{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+@media(max-width:860px){.bk{grid-template-columns:1fr;gap:28px}}
+.bk fieldset{border:0;margin:0 0 24px;padding:0;min-width:0}
+.bk legend,.bk label.t{display:block;margin:0 0 10px;padding:0;font-weight:600;font-size:15px;color:var(--accent)}
+.bk input[type=text],.bk input[type=tel],.bk input[type=date],.bk select{width:100%;padding:14px 16px;background:#3A222D;color:var(--text);border:1px solid var(--line);border-radius:3px;font:inherit;transition:border-color .25s,box-shadow .25s;color-scheme:dark}
+.bk select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#C9A24B 50%),linear-gradient(135deg,#C9A24B 50%,transparent 50%);background-position:calc(100% - 22px) 50%,calc(100% - 16px) 50%;background-size:6px 6px,6px 6px;background-repeat:no-repeat;padding-right:44px}
+.bk input:focus,.bk select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(201,162,75,.25)}
+.bk input::placeholder{color:#B596A0}
+.masters{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.masters label{position:relative;display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:4px;cursor:pointer;background:#3A222D;transition:border-color .25s,box-shadow .25s,transform .25s}
+.masters label:hover{border-color:var(--accent);transform:translateY(-2px)}
+.masters input{position:absolute;opacity:0;pointer-events:none}
+.masters img,.masters .any{width:44px;height:44px;border-radius:50%;object-fit:cover;flex:none;border:1px solid var(--accent)}
+.masters .any{display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:20px;background:#4A2D3A}
+.masters small{display:block;color:var(--muted);font-size:12px}
+.masters label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 22px rgba(201,162,75,.35)}
+.masters label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.slot{padding:12px 0;background:#3A222D;color:var(--text);border:1px solid var(--line);border-radius:3px;font:inherit;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.slot:hover:not(:disabled){border-color:var(--accent)}
+.slot[aria-pressed=true]{background:var(--accent);color:#2B1820;border-color:var(--accent);box-shadow:0 0 18px rgba(201,162,75,.5)}
+.slot:disabled{opacity:.35;cursor:not-allowed;text-decoration:line-through}
+.slots-hint{margin:12px 0 0;color:var(--muted);font-size:14px}
+.bk-err{min-height:22px;margin:0 0 12px;color:#FFB3C1;font-size:14px}
+.bk .btn{border:0;cursor:pointer;font:inherit;font-weight:600;width:100%}
+.bk[hidden],#b-ok[hidden]{display:none}
+.ok button.btn{font:inherit;font-weight:600;cursor:pointer}
+.ok{border:1px solid var(--accent);border-radius:4px;padding:40px 32px;max-width:640px;box-shadow:0 0 40px rgba(201,162,75,.2);background:#3A222D}
+.ok h3{margin:0 0 8px;font-family:'Cormorant Garamond',Georgia,serif;font-size:34px;font-weight:600}
+.ok dl{margin:24px 0;display:grid;grid-template-columns:auto 1fr;gap:10px 20px}
+.ok dt{color:var(--muted)}.ok dd{margin:0;font-weight:600}
+.ok .acts{display:flex;flex-wrap:wrap;gap:12px}
+.ok .btn{width:auto;text-decoration:none}
+.ok .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--accent)}
 footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <a class="logo" href="#" aria-label="Velvet Nails, на главную"><img src="logo.svg" alt="Velvet Nails" height="76"></a>
-<nav><a href="#services">Услуги</a><a href="#about">О студии</a><a href="#contacts">Контакты</a></nav>
+<nav><a href="#services">Услуги</a><a href="#about">О студии</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></nav>
 </div></header>
 
 <main>
@@ -96,7 +133,7 @@ footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
 <p class="top">Маникюр и педикюр в Экибастузе</p>
 <h1><span class="l">Аккуратные ногти,</span> <span class="l">о которых не нужно думать неделями</span></h1>
 <p class="lead">Стерильные инструменты, качественные материалы и мастера, которые слушают ваши пожелания.</p>
-<a class="btn" href="tel:+77000000000">Записаться: +7 (700) 000-00-00</a>
+<a class="btn" href="#booking">Записаться онлайн</a>
 </div></section>
 
 <section class="block white" id="services"><div class="wrap">
@@ -129,6 +166,43 @@ footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
 </div>
 </div></section>
 
+<section class="block" id="booking"><div class="wrap">
+<h2>Онлайн-запись</h2>
+<p class="bk-lead">Выберите процедуру, мастера и удобное время. Мы подтвердим запись и ждём вас в студии.</p>
+<form class="bk" id="bform" novalidate>
+<div>
+<fieldset><label class="t" for="b-service">Процедура</label>
+<select id="b-service" name="service" required>
+<option value="">Выберите процедуру</option>
+<option value="Классический маникюр" data-price="4 000 ₸">Классический маникюр — 4 000 ₸</option>
+<option value="Аппаратный маникюр" data-price="5 000 ₸">Аппаратный маникюр — 5 000 ₸</option>
+<option value="Покрытие гель-лаком" data-price="7 000 ₸">Покрытие гель-лаком — 7 000 ₸</option>
+<option value="Наращивание ногтей" data-price="10 000 ₸">Наращивание ногтей — 10 000 ₸</option>
+<option value="Дизайн ногтей" data-price="от 200 ₸ / ноготь">Дизайн ногтей — от 200 ₸ / ноготь</option>
+<option value="Педикюр" data-price="8 000 ₸">Педикюр — 8 000 ₸</option>
+</select></fieldset>
+<fieldset><legend>Мастер</legend>
+<div class="masters">
+<label><input type="radio" name="master" value="any" checked><span class="any" aria-hidden="true">✦</span><span>Любой<small>свободный мастер</small></span></label>
+<label><input type="radio" name="master" value="Алина"><img src="photos/master-1.jpg" alt=""><span>Алина<small>маникюр, дизайн</small></span></label>
+<label><input type="radio" name="master" value="Дана"><img src="photos/master-2.jpg" alt=""><span>Дана<small>гель-лак, дизайн</small></span></label>
+<label><input type="radio" name="master" value="Эльвира"><img src="photos/master-3.jpg" alt=""><span>Эльвира<small>наращивание, педикюр</small></span></label>
+</div></fieldset>
+<fieldset><label class="t" for="b-name">Ваше имя</label><input type="text" id="b-name" name="name" autocomplete="given-name" placeholder="Например, Анна"></fieldset>
+<fieldset><label class="t" for="b-phone">Телефон</label><input type="tel" id="b-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 700 000 00 00"></fieldset>
+</div>
+<div>
+<fieldset><label class="t" for="b-date">Дата</label><input type="date" id="b-date" name="date" required></fieldset>
+<fieldset><legend>Время</legend>
+<div class="slots" id="b-slots" role="group" aria-label="Свободное время"></div>
+<p class="slots-hint" id="b-hint">Сначала выберите дату.</p></fieldset>
+<p class="bk-err" id="b-err" role="alert"></p>
+<button class="btn" type="submit">Записаться</button>
+</div>
+</form>
+<div id="b-ok" hidden></div>
+</div></section>
+
 <section class="contacts" id="contacts"><div class="wrap">
 <div><h2>Контакты</h2><p>Экибастуз, ул. Примерная, 1</p></div>
 <div><p>Телефон / WhatsApp</p><a class="big" href="tel:+77000000000">+7 (700) 000-00-00</a></div>
@@ -151,6 +225,71 @@ footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
     e.classList.add('reveal');
     if(e.classList.contains('card')) e.style.transitionDelay=((i%3)*80)+'ms';
     io.observe(e);
+  });
+})();
+</script>
+<script>
+(function(){
+  var form=document.getElementById('bform'); if(!form) return;
+  var MASTERS=['Алина','Дана','Эльвира'], HOURS=[10,11,12,13,14,15,16,17,18,19];
+  var $=function(id){return document.getElementById(id)};
+  var dateEl=$('b-date'), slotsEl=$('b-slots'), hint=$('b-hint'), err=$('b-err'), ok=$('b-ok');
+  var chosen=null;
+  function pad(n){return n<10?'0'+n:''+n}
+  function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
+  var now=new Date(); dateEl.min=iso(now);
+  var mx=new Date(now); mx.setDate(mx.getDate()+60); dateEl.max=iso(mx);
+  function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h}
+  function busy(d,m,h){return hash(d+'|'+m+'|'+h)%100<22}
+  function past(d,h){var n=new Date();return d===iso(n)&&h<=n.getHours()}
+  function free(d,m,h){
+    if(past(d,h)) return false;
+    if(m==='any') return MASTERS.some(function(x){return !busy(d,x,h)});
+    return !busy(d,m,h);
+  }
+  function master(){return form.elements.master.value}
+  function render(){
+    slotsEl.innerHTML='';
+    var d=dateEl.value;
+    if(!d||d<dateEl.min||d>dateEl.max){hint.textContent=d?'Запись доступна на 60 дней вперёд.':'Сначала выберите дату.';chosen=null;return}
+    var any=false;
+    HOURS.forEach(function(h){
+      var t=pad(h)+':00', b=document.createElement('button');
+      b.type='button'; b.className='slot'; b.textContent=t;
+      var f=free(d,master(),h); b.disabled=!f; if(f) any=true;
+      b.setAttribute('aria-pressed',String(f&&chosen===t));
+      b.onclick=function(){chosen=t;err.textContent='';render()};
+      slotsEl.appendChild(b);
+    });
+    if(chosen&&!free(d,master(),parseInt(chosen,10))) chosen=null;
+    hint.textContent=any?(chosen?'Выбрано время: '+chosen:'Выберите время. Зачёркнутое занято.'):'На эту дату свободного времени нет, выберите другой день.';
+  }
+  dateEl.addEventListener('input',function(){chosen=null;err.textContent='';render()});
+  form.addEventListener('change',function(e){if(e.target.name==='master'){render()}});
+  render();
+  function fmt(d){var p=d.split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}
+  function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    var sel=form.elements.service, name=form.elements.name.value.trim(), phone=form.elements.phone.value.trim(), d=dateEl.value;
+    var digits=phone.replace(/\D/g,'');
+    var msg='';
+    if(!sel.value) msg='Выберите процедуру.';
+    else if(!d||d<dateEl.min||d>dateEl.max) msg='Выберите дату записи.';
+    else if(!chosen) msg='Выберите время.';
+    else if(name.length<2) msg='Укажите ваше имя.';
+    else if(digits.length<10) msg='Укажите телефон, чтобы мы могли подтвердить запись.';
+    if(msg){err.textContent=msg;return}
+    var h=parseInt(chosen,10), m=master();
+    if(m==='any'){m=MASTERS.filter(function(x){return !busy(d,x,h)})[0]}
+    var price=sel.options[sel.selectedIndex].getAttribute('data-price');
+    var text='Здравствуйте! Хочу записаться в Velvet Nails.\nПроцедура: '+sel.value+'\nМастер: '+m+'\nДата: '+fmt(d)+', '+chosen+'\nИмя: '+name+'\nТелефон: '+phone;
+    ok.innerHTML='<div class="ok"><h3>Вы записаны, '+esc(name)+'!</h3><p style="margin:0;color:var(--muted)">Мы позвоним по номеру '+esc(phone)+' и подтвердим время.</p>'
+      +'<dl><dt>Процедура</dt><dd>'+esc(sel.value)+' · '+esc(price)+'</dd><dt>Мастер</dt><dd>'+esc(m)+'</dd><dt>Дата</dt><dd>'+esc(fmt(d))+'</dd><dt>Время</dt><dd>'+chosen+'</dd></dl>'
+      +'<div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/77000000000?text='+encodeURIComponent(text)+'">Отправить в WhatsApp</a><button class="btn ghost" type="button" id="b-again">Записаться ещё</button></div></div>';
+    form.hidden=true; ok.hidden=false;
+    $('b-again').onclick=function(){form.reset();chosen=null;err.textContent='';form.hidden=false;ok.hidden=true;render();form.scrollIntoView({behavior:'smooth',block:'start'})};
+    ok.scrollIntoView({behavior:'smooth',block:'center'});
   });
 })();
 </script>
