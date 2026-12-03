@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velvet Nails, Экибастуз</title>
+<meta name="description" content="Маникюр, гель-лак, наращивание и педикюр в Экибастузе. Запись по телефону.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#0F0D0C;--text:#F2EBDD;--muted:#B8AE9C;--accent:#C9A24B;--line:#3A322A}
+*{box-sizing:border-box}
+body{margin:0;font-family:Manrope,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+header .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:24px;padding-bottom:24px}
+.logo{font-family:'Cormorant Garamond', Georgia, serif;font-weight:600;font-size:30px;letter-spacing:1px}
+nav{display:flex;flex-wrap:wrap;gap:24px;font-weight:600}
+.hero{position:relative;display:flex;align-items:center;min-height:560px;padding:96px 0 120px;background:linear-gradient(90deg,rgba(15,13,12,.95) 0%,rgba(15,13,12,.8) 45%,rgba(15,13,12,.2) 100%),url(photos/hero.jpg) right center/cover no-repeat}
+.hero .wrap{width:100%}
+.hero p.top{margin:0 0 12px;font-weight:600;color:var(--accent)}
+h1{margin:0;font-family:'Cormorant Garamond', Georgia, serif;font-size:clamp(40px,7vw,76px);line-height:1.1;font-weight:600;max-width:760px}
+.hero p.lead{margin:24px 0 32px;font-size:18px;max-width:560px;color:var(--muted)}
+.btn{display:inline-block;padding:16px 32px;background:var(--accent);color:#0F0D0C;font-weight:600;text-decoration:none;border-radius:2px;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px);background:#D8B25C;box-shadow:0 8px 24px rgba(201,162,75,.35)}
+h2{margin:0 0 32px;font-family:'Cormorant Garamond', Georgia, serif;font-size:46px;font-weight:600}
+section.block{padding:72px 0}
+.white{background:#171412}
+.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 48px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px}
+.card .ph{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#231E19;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.card .info{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
+.cols h3{margin:0 0 8px;font-size:20px}
+.cols p{margin:0;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.gallery div{aspect-ratio:1/1;background:#231E19;border-radius:16px;overflow:hidden}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+.contacts{background:var(--accent);color:#0F0D0C;padding:72px 0}
+.contacts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
+.contacts p{margin:0 0 8px}
+.contacts .big{font-size:24px;font-weight:800}
+html{scroll-behavior:smooth}
+nav a{position:relative;text-decoration:none;padding:4px 0}
+nav a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+nav a:hover::after{transform:scaleX(1)}
+.card{transition:transform .35s ease}
+.card:hover{transform:translateY(-6px)}
+.card .ph{transition:border-color .3s}
+.card:hover .ph{border-color:var(--accent)}
+.card .ph img{transition:transform .6s ease}
+.card:hover .ph img{transform:scale(1.06)}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+.wa{position:fixed;right:24px;bottom:24px;z-index:50;width:60px;height:60px;border-radius:50%;background:var(--accent);color:#0F0D0C;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .25s}
+.wa:hover{transform:scale(1.08)}
+.wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);animation:pulse 2.4s ease-out infinite}
+@keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
+@media(max-width:700px){.hero{min-height:480px;padding:72px 0 88px;background:linear-gradient(rgba(15,13,12,.82),rgba(15,13,12,.88)),url(photos/hero.jpg) 70% center/cover no-repeat}.wa{right:16px;bottom:16px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.wa::before{animation:none}.card,.card .ph img,.btn{transition:none}}
+footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="logo">Velvet Nails</div>
+<nav><a href="#services">Услуги</a><a href="#about">О студии</a><a href="#contacts">Контакты</a></nav>
+</div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+<p class="top">Маникюр и педикюр в Экибастузе</p>
+<h1>Аккуратные ногти, о которых не нужно думать неделями</h1>
+<p class="lead">Стерильные инструменты, качественные материалы и мастера, которые слушают ваши пожелания.</p>
+<a class="btn" href="tel:+77000000000">Записаться: +7 (700) 000-00-00</a>
+</div></section>
+
+<section class="block white" id="services"><div class="wrap">
+<h2>Услуги и цены</h2>
+<div class="cards">
+<div class="card"><div class="ph"><img loading="lazy" src="photos/classic.jpg" alt="Классический маникюр"></div><div class="info"><span>Классический маникюр</span><b>4 000 ₸</b></div></div>
+<div class="card"><div class="ph"><img loading="lazy" src="photos/hardware.jpg" alt="Аппаратный маникюр"></div><div class="info"><span>Аппаратный маникюр</span><b>5 000 ₸</b></div></div>
+<div class="card"><div class="ph"><img loading="lazy" src="photos/gel.jpg" alt="Покрытие гель-лаком"></div><div class="info"><span>Покрытие гель-лаком</span><b>7 000 ₸</b></div></div>
+<div class="card"><div class="ph"><img loading="lazy" src="photos/extensions.jpg" alt="Наращивание ногтей"></div><div class="info"><span>Наращивание ногтей</span><b>10 000 ₸</b></div></div>
+<div class="card"><div class="ph"><img loading="lazy" src="photos/design.jpg" alt="Дизайн ногтей"></div><div class="info"><span>Дизайн ногтей</span><b>от 200 ₸ / ноготь</b></div></div>
+<div class="card"><div class="ph"><img loading="lazy" src="photos/pedicure.jpg" alt="Педикюр"></div><div class="info"><span>Педикюр</span><b>8 000 ₸</b></div></div>
+</div>
+</div></section>
+
+<section class="block" id="about"><div class="wrap">
+<h2>Почему выбирают нас</h2>
+<div class="cols">
+<div><h3>Чистота</h3><p>Инструменты проходят обработку после каждого клиента.</p></div>
+<div><h3>Материалы</h3><p>Работаем с проверенными брендами гель-лаков и баз.</p></div>
+<div><h3>Запись без ожидания</h3><p>Приходите в удобное время: мы начинаем вовремя.</p></div>
+</div>
+</div></section>
+
+<!-- ОТЗЫВЫ: когда будут настоящие отзывы клиентов, пришли их мне, я включу этот блок.
+<section class="block white" id="reviews"><div class="wrap">
+<h2>Отзывы</h2>
+<div class="cols">
+<div><p>«Текст настоящего отзыва»</p><h3>Имя клиента</h3></div>
+</div>
+</div></section>
+-->
+
+<section class="contacts" id="contacts"><div class="wrap">
+<div><h2>Контакты</h2><p>Экибастуз, [АДРЕС]</p></div>
+<div><p>Телефон / WhatsApp</p><a class="big" href="tel:+77000000000">+7 (700) 000-00-00</a></div>
+<div><p>Часы работы</p><p>Ежедневно, 10:00–20:00</p></div>
+</div></section>
+</main>
+
+<footer>© Velvet Nails, Экибастуз</footer>
+<a class="wa" href="https://wa.me/77000000000" target="_blank" rel="noopener" aria-label="Записаться через WhatsApp">
+<svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.3 2.6 2.9 5.2 5.5 5.5l1.2-1.4-2-1-.9.8c-1-.4-2-1.4-2.4-2.4l.8-.9-1-2z" fill="currentColor" stroke="none"/></svg>
+</a>
+<script>
+(function(){
+  if(!('IntersectionObserver' in window)) return;
+  var els=document.querySelectorAll('.hero .wrap > *, h2, .card, .cols > div, .contacts .wrap > div');
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } });
+  },{threshold:.15});
+  els.forEach(function(e,i){
+    e.classList.add('reveal');
+    if(e.classList.contains('card')) e.style.transitionDelay=((i%3)*80)+'ms';
+    io.observe(e);
+  });
+})();
+</script>
+</body>
+</html>
