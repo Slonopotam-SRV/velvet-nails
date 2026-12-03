@@ -10,9 +10,9 @@
 <meta name="description" content="Маникюр, гель-лак, наращивание и педикюр в Экибастузе. Запись по телефону.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Manrope:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#0F0D0C;--text:#F2EBDD;--muted:#B8AE9C;--accent:#C9A24B;--line:#3A322A}
+:root{--bg:#2B1820;--text:#FAEEEC;--muted:#E9D3D8;--accent:#C9A24B;--line:#7A4A5C}
 *{box-sizing:border-box}
-body{margin:0;font-family:Manrope,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.55}
+body{margin:0;font-family:Manrope,Arial,sans-serif;background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(240,150,178,.12),transparent 70%),var(--bg);color:var(--text);line-height:1.55}
 a{color:inherit}
 .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
 header .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:24px;padding-bottom:24px}
@@ -20,7 +20,7 @@ header .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 .logo img{display:block;height:76px;width:auto}
 @media(max-width:700px){.logo img{height:60px}}
 nav{display:flex;flex-wrap:wrap;gap:24px;font-weight:600}
-.hero{position:relative;display:flex;align-items:center;min-height:560px;padding:96px 0 120px;background:linear-gradient(to top,#171412 0,rgba(23,20,18,.85) 60px,rgba(23,20,18,0) 220px),linear-gradient(90deg,rgba(15,13,12,.95) 0%,rgba(15,13,12,.8) 45%,rgba(15,13,12,.2) 100%),url(photos/hero.jpg) right center/cover no-repeat}
+.hero{position:relative;display:flex;align-items:center;min-height:560px;padding:96px 0 120px;background:linear-gradient(to top,#3A222D 0,rgba(58,34,45,.85) 60px,rgba(58,34,45,0) 220px),linear-gradient(90deg,rgba(43,24,32,.95) 0%,rgba(43,24,32,.8) 45%,rgba(43,24,32,.2) 100%),url(photos/hero.jpg) right center/cover no-repeat}
 .hero .wrap{width:100%}
 .hero::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#A67C25,#F0D98F 50%,#A67C25);z-index:1}
 #about,#reviews{position:relative}
@@ -29,28 +29,34 @@ nav{display:flex;flex-wrap:wrap;gap:24px;font-weight:600}
 h1{margin:0;font-family:'Cormorant Garamond', Georgia, serif;font-size:clamp(34px,5.2vw,64px);line-height:1.12;font-weight:600;text-shadow:0 2px 24px rgba(0,0,0,.65)}
 @media(min-width:701px){h1 .l{display:block}}
 .hero p.lead{margin:24px 0 32px;font-size:18px;max-width:560px;color:var(--muted)}
-.btn{display:inline-block;padding:16px 32px;background:var(--accent);color:#0F0D0C;font-weight:600;text-decoration:none;border-radius:2px;transition:transform .25s,box-shadow .25s,background .25s}
+.btn{display:inline-block;padding:16px 32px;background:var(--accent);color:#2B1820;font-weight:600;text-decoration:none;border-radius:2px;transition:transform .25s,box-shadow .25s,background .25s}
 .btn:hover{transform:translateY(-2px);background:#D8B25C;box-shadow:0 8px 24px rgba(201,162,75,.35)}
 h2{margin:0 0 32px;font-family:'Cormorant Garamond', Georgia, serif;font-size:46px;font-weight:600}
 section.block{padding:72px 0}
-.white{background:#171412}
+.white{background:radial-gradient(ellipse 70% 60% at 100% 45%,rgba(240,150,178,.20),transparent 65%),radial-gradient(ellipse 60% 55% at 0% 60%,rgba(240,150,178,.12),transparent 65%),#3A222D}
 .prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:0 48px}
 .row{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:32px}
-.card .ph{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#231E19;border:1px solid var(--line);border-radius:4px;overflow:hidden}
+.card .ph{position:relative;display:flex;align-items:center;justify-content:center;aspect-ratio:4/3;background:#4A2D3A;border:1px solid var(--line);border-radius:4px;overflow:hidden}
 .card .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .card .info{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:32px}
-.review{border:1px solid var(--line);border-radius:4px;padding:24px}
+.review{border:1px solid var(--line);border-radius:4px;overflow:hidden;display:flex;flex-direction:column;transition:border-color .3s,box-shadow .3s}
+.review:hover{border-color:var(--accent);box-shadow:0 0 28px rgba(201,162,75,.25),0 0 60px rgba(240,150,178,.18)}
+.review .work{display:block;width:100%;aspect-ratio:4/3;object-fit:cover}
+.review .body{padding:24px;display:flex;flex-direction:column;flex:1}
 .review p{margin:0 0 16px;color:var(--muted)}
 .review b{display:block}
-.review small{display:block;margin-top:4px;color:var(--muted);font-size:13px}
+.review small{display:block;margin:4px 0 20px;color:var(--muted);font-size:13px}
+.review .master{display:flex;align-items:center;gap:12px;margin-top:auto;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.review .master img{width:44px;height:44px;border-radius:50%;object-fit:cover;border:1px solid var(--accent)}
+.review .master span{display:block;color:var(--text)}
 .cols h3{margin:0 0 8px;font-size:20px}
 .cols p{margin:0;color:var(--muted)}
 .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
-.gallery div{aspect-ratio:1/1;background:#231E19;border-radius:16px;overflow:hidden}
+.gallery div{aspect-ratio:1/1;background:#4A2D3A;border-radius:16px;overflow:hidden}
 .gallery img{width:100%;height:100%;object-fit:cover;display:block}
-.contacts{background:var(--accent);color:#0F0D0C;padding:72px 0}
+.contacts{background:var(--accent);color:#2B1820;padding:72px 0}
 .contacts .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:32px}
 .contacts p{margin:0 0 8px}
 .contacts .big{font-size:24px;font-weight:800}
@@ -70,11 +76,11 @@ nav a:hover{color:var(--accent);text-shadow:0 0 10px rgba(201,162,75,.65),0 0 22
 .card:hover .ph img{transform:scale(1.06)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
 .reveal.in{opacity:1;transform:none}
-.wa{position:fixed;right:24px;bottom:24px;z-index:50;width:60px;height:60px;border-radius:50%;background:var(--accent);color:#0F0D0C;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .25s,box-shadow .3s}
+.wa{position:fixed;right:24px;bottom:24px;z-index:50;width:60px;height:60px;border-radius:50%;background:var(--accent);color:#2B1820;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .25s,box-shadow .3s}
 .wa:hover{transform:scale(1.08);box-shadow:0 0 0 2px rgba(240,217,143,.55),0 0 26px rgba(201,162,75,.85),0 0 60px rgba(201,162,75,.45)}
 .wa::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);animation:pulse 2.4s ease-out infinite}
 @keyframes pulse{0%{transform:scale(1);opacity:.7}100%{transform:scale(1.6);opacity:0}}
-@media(max-width:700px){.hero{min-height:480px;padding:72px 0 88px;background:linear-gradient(to top,#171412 0,rgba(23,20,18,.85) 60px,rgba(23,20,18,0) 220px),linear-gradient(rgba(15,13,12,.82),rgba(15,13,12,.88)),url(photos/hero.jpg) 70% center/cover no-repeat}.wa{right:16px;bottom:16px}}
+@media(max-width:700px){.hero{min-height:480px;padding:72px 0 88px;background:linear-gradient(to top,#3A222D 0,rgba(58,34,45,.85) 60px,rgba(58,34,45,0) 220px),linear-gradient(rgba(43,24,32,.82),rgba(43,24,32,.88)),url(photos/hero.jpg) 70% center/cover no-repeat}.wa{right:16px;bottom:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}.wa::before{animation:none}.card,.card .ph,.card .ph::after,.card .ph img,.btn,.wa{transition:none}}
 footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
 </style>
@@ -117,9 +123,9 @@ footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
 <section class="block white" id="reviews"><div class="wrap">
 <h2>Отзывы</h2>
 <div class="cols">
-<div class="review"><p>«Очень аккуратный маникюр, держится уже третью неделю. Мастер внимательная и всё объяснила.»</p><b>Анна</b><small>Пример отзыва</small></div>
-<div class="review"><p>«Уютно и чисто, записалась на удобное время и не ждала ни минуты. Дизайн получился именно такой, как хотела.»</p><b>Мария</b><small>Пример отзыва</small></div>
-<div class="review"><p>«Делала наращивание, форма идеальная. Обязательно приду ещё.»</p><b>Динара</b><small>Пример отзыва</small></div>
+<div class="review"><img class="work" src="photos/review-1.jpg" alt="Нюдовый маникюр" loading="lazy"><div class="body"><p>«Очень аккуратный маникюр, держится уже третью неделю. Мастер внимательная и всё объяснила.»</p><b>Анна</b><small>Пример отзыва</small><div class="master"><img src="photos/master-1.jpg" alt="Мастер Алина" loading="lazy"><div>Ваш мастер<span>Алина</span></div></div></div></div>
+<div class="review"><img class="work" src="photos/review-2.jpg" alt="Дизайн с надписью" loading="lazy"><div class="body"><p>«Уютно и чисто, записалась на удобное время и не ждала ни минуты. Дизайн получился именно такой, как хотела.»</p><b>Мария</b><small>Пример отзыва</small><div class="master"><img src="photos/master-2.jpg" alt="Мастер Дана" loading="lazy"><div>Ваш мастер<span>Дана</span></div></div></div></div>
+<div class="review"><img class="work" src="photos/review-3.jpg" alt="Наращивание, градиент" loading="lazy"><div class="body"><p>«Делала наращивание, форма идеальная. Обязательно приду ещё.»</p><b>Динара</b><small>Пример отзыва</small><div class="master"><img src="photos/master-3.jpg" alt="Мастер Эльвира" loading="lazy"><div>Ваш мастер<span>Эльвира</span></div></div></div></div>
 </div>
 </div></section>
 
