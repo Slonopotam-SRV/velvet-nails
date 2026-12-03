@@ -87,6 +87,8 @@ nav a:hover{color:var(--accent);text-shadow:0 0 10px rgba(201,162,75,.65),0 0 22
 .bk-lead{margin:-16px 0 32px;color:var(--muted);max-width:620px}
 .bk{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
 @media(max-width:860px){.bk{grid-template-columns:1fr;gap:28px}}
+.bk-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:560px){.bk-row{grid-template-columns:1fr;gap:0}}
 .bk fieldset{border:0;margin:0 0 24px;padding:0;min-width:0}
 .bk legend,.bk label.t{display:block;margin:0 0 10px;padding:0;font-weight:600;font-size:15px;color:var(--accent)}
 .bk input[type=text],.bk input[type=tel],.bk input[type=date],.bk select{width:100%;padding:14px 16px;background:#3A222D;color:var(--text);border:1px solid var(--line);border-radius:3px;font:inherit;transition:border-color .25s,box-shadow .25s;color-scheme:dark}
@@ -188,8 +190,8 @@ footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
 <label><input type="radio" name="master" value="Дана"><img src="photos/master-2.jpg" alt=""><span>Дана<small>гель-лак, дизайн</small></span></label>
 <label><input type="radio" name="master" value="Эльвира"><img src="photos/master-3.jpg" alt=""><span>Эльвира<small>наращивание, педикюр</small></span></label>
 </div></fieldset>
-<fieldset><label class="t" for="b-name">Ваше имя</label><input type="text" id="b-name" name="name" autocomplete="given-name" placeholder="Например, Анна"></fieldset>
-<fieldset><label class="t" for="b-phone">Телефон</label><input type="tel" id="b-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 700 000 00 00"></fieldset>
+<div class="bk-row"><fieldset><label class="t" for="b-name">Ваше имя</label><input type="text" id="b-name" name="name" autocomplete="given-name" placeholder="Например, Анна"></fieldset>
+<fieldset><label class="t" for="b-phone">Телефон</label><input type="tel" id="b-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 700 000 00 00"></fieldset></div>
 </div>
 <div>
 <fieldset><label class="t" for="b-date">Дата</label><input type="date" id="b-date" name="date" required></fieldset>
