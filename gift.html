@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Тебе подарок — сертификат Velvet Nails</title>
+<meta name="description" content="Подарочный сертификат в салон маникюра Velvet Nails, Экибастуз. Демо-проект для портфолио.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="canonical" href="https://slonopotam-srv.github.io/velvet-nails/gift.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Velvet Nails">
+<meta property="og:title" content="Тебе подарок 💅 Сертификат Velvet Nails">
+<meta property="og:description" content="Листай, чтобы открыть конверт. Демо-проект для портфолио.">
+<meta property="og:url" content="https://slonopotam-srv.github.io/velvet-nails/gift.html">
+<meta property="og:image" content="https://slonopotam-srv.github.io/velvet-nails/gift/og-gift.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1E1016">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="image" href="gift/frames/f000.webp" fetchpriority="high">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Balsamiq+Sans:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap"></noscript>
+<style>
+:root{--bg:#1E1016;--bg2:#2B1820;--card:#3A222D;--text:#FFF7F5;--muted:#E9D3D8;--gold:#C9A24B;--gold2:#F0D98F;--tag:#E0466E;--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:Nunito,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.5;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3,.disp{font-family:'Balsamiq Sans',Nunito,system-ui,sans-serif;font-weight:700;line-height:1.05;margin:0}
+.wrap{max-width:1160px;margin:0 auto;padding:0 24px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:0 24px;border-radius:999px;background:#fff;color:#2B1820;font-weight:800;text-decoration:none;border:2px solid #fff;cursor:pointer;font:inherit;font-weight:800;transition:transform .25s,box-shadow .25s,background .25s,color .25s}
+.pill:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(240,217,143,.35)}
+.pill.ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.pill.ghost:hover{background:#fff;color:#2B1820}
+.pill.gold{background:var(--gold);border-color:var(--gold);color:#2B1820}
+
+/* header */
+.top{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 20px;transition:background .3s,backdrop-filter .3s}
+.top.solid{background:rgba(30,16,22,.82);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.badge{display:flex;align-items:center;justify-content:center;width:54px;height:54px;border-radius:50%;background:var(--bg2);border:2px solid var(--gold);box-shadow:0 6px 20px rgba(0,0,0,.4)}
+.badge img{width:30px;height:30px}
+.top .pill{min-height:42px;padding:0 18px;font-size:15px}
+.top-r{display:flex;gap:8px;align-items:center}
+.back{font-weight:700;font-size:14px;text-decoration:none;opacity:.85;padding:10px}
+.back:hover{opacity:1;color:var(--gold2)}
+@media(max-width:560px){.back{display:none}}
+
+/* scroll envelope */
+.env{position:relative;height:330vh;background:#14090e}
+.env-stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.env canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.env-shade{position:absolute;inset:0;background:linear-gradient(to top,rgba(20,9,14,.92) 0%,rgba(20,9,14,.25) 40%,rgba(20,9,14,0) 60%),linear-gradient(to bottom,rgba(20,9,14,.55),rgba(20,9,14,0) 25%);pointer-events:none}
+.env-txt{position:absolute;left:0;right:0;bottom:9vh;transition:opacity .4s,transform .4s}
+.env-txt h1{font-size:clamp(48px,8vw,104px);text-shadow:0 6px 30px rgba(0,0,0,.5)}
+.env-txt p{max-width:440px;margin:16px 0 0;font-size:18px;color:var(--muted)}
+.env-txt.out{opacity:0;transform:translateY(-20px)}
+.env-end{position:absolute;left:0;right:0;top:13vh;text-align:center;opacity:0;transform:translateY(20px);transition:opacity .5s,transform .5s;pointer-events:none}
+.env-end.in{opacity:1;transform:none;pointer-events:auto}
+.env-end h2{font-size:clamp(40px,6vw,76px);text-shadow:0 6px 30px rgba(0,0,0,.6)}
+.env-end p{margin:12px 0 22px;color:var(--muted);font-size:18px}
+.hint{position:absolute;right:24px;bottom:32px;display:flex;align-items:center;gap:12px;font-weight:700;font-size:14px;color:var(--muted);transition:opacity .4s}
+.hint i{display:block;width:2px;height:44px;background:linear-gradient(var(--gold2),transparent);animation:drip 1.8s ease-in-out infinite}
+@keyframes drip{0%{transform:scaleY(.2);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}100%{transform:scaleY(.2);transform-origin:bottom}}
+.prog{position:absolute;left:0;bottom:0;height:3px;width:0;background:linear-gradient(90deg,#A67C25,var(--gold2))}
+
+/* sparkles background */
+.sky{position:relative;background:radial-gradient(ellipse 80% 50% at 80% 0%,rgba(224,70,110,.16),transparent 60%),radial-gradient(ellipse 70% 50% at 0% 40%,rgba(201,162,75,.12),transparent 60%),linear-gradient(#14090e,var(--bg) 30%,var(--bg2))}
+.sparks{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.sparks span{position:absolute;bottom:-20px;width:6px;height:6px;border-radius:50%;background:var(--gold2);box-shadow:0 0 10px var(--gold2);opacity:.0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}10%{opacity:.8}100%{transform:translateY(-110vh) scale(1);opacity:0}}
+
+section.blk{position:relative;padding:110px 0}
+.big{font-size:clamp(44px,7.5vw,96px)}
+.inl{display:inline-block;width:1.9em;height:.9em;border-radius:999px;vertical-align:-.05em;object-fit:cover;border:3px solid rgba(255,255,255,.85);box-shadow:0 8px 24px rgba(0,0,0,.4);margin:0 .12em}
+.lead{max-width:560px;margin:24px 0 32px;font-size:20px;color:var(--muted)}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+
+/* floating icons with tags */
+.ico{position:absolute;display:flex;flex-direction:column;align-items:center;gap:6px;color:rgba(255,255,255,.85);animation:float 6s ease-in-out infinite;pointer-events:none}
+.ico svg{width:64px;height:64px}
+.ico b{font:700 12px Nunito,sans-serif;background:var(--tag);color:#fff;padding:3px 10px;border-radius:999px;transform:rotate(-6deg)}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-14px) rotate(4deg)}}
+@media(max-width:760px){.ico{display:none}}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;margin-top:48px}
+.stat{padding:28px;border-radius:28px;background:rgba(255,255,255,.06);border:1px solid var(--line);backdrop-filter:blur(4px)}
+.stat .n{font-family:'Balsamiq Sans',sans-serif;font-size:64px;line-height:1;color:var(--gold2)}
+.stat p{margin:10px 0 0;font-size:18px;color:var(--muted)}
+
+/* gallery */
+.ghead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:28px}
+.ghead h2{font-size:clamp(40px,5.5vw,68px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:42px;padding:0 18px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:inherit;font-weight:700;font-size:15px;cursor:pointer}
+.chips button[aria-pressed=true]{background:#fff;color:#2B1820;border-color:#fff}
+.rail{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 24px 20px;margin:0 -24px;scrollbar-width:thin;scrollbar-color:var(--gold) transparent}
+.rail figure{flex:0 0 clamp(220px,26vw,300px);margin:0;scroll-snap-align:start;border-radius:24px;overflow:hidden;background:var(--card);position:relative;aspect-ratio:3/4}
+.rail img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.rail figure:hover img{transform:scale(1.06)}
+.rail figcaption{position:absolute;left:12px;bottom:12px;padding:6px 12px;border-radius:999px;background:rgba(30,16,22,.8);font-weight:700;font-size:14px}
+.rail figure[hidden]{display:none}
+
+/* timeline */
+.day{display:grid;gap:64px;margin-top:56px}
+.step{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.step:nth-child(even) .ph{order:2}
+.step .ph{border-radius:32px;overflow:hidden;aspect-ratio:4/3;box-shadow:0 24px 60px rgba(0,0,0,.45);transform:rotate(-1.5deg)}
+.step:nth-child(even) .ph{transform:rotate(1.5deg)}
+.step .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.step .t{font:800 14px Nunito,sans-serif;letter-spacing:2px;color:var(--gold2);text-transform:uppercase}
+.step h3{font-size:clamp(32px,4vw,48px);margin:8px 0 12px}
+.step p{margin:0;font-size:18px;color:var(--muted);max-width:440px}
+@media(max-width:760px){.step{grid-template-columns:1fr;gap:20px}.step:nth-child(even) .ph{order:0}}
+
+/* order */
+.order{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:56px;align-items:center}
+@media(max-width:860px){.order{grid-template-columns:1fr}}
+.card{position:relative;aspect-ratio:16/10;border-radius:28px;padding:30px 34px;display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(ellipse 80% 70% at 85% 15%,rgba(240,217,143,.3),transparent 60%),radial-gradient(ellipse 70% 80% at 0% 100%,rgba(224,70,110,.25),transparent 60%),linear-gradient(135deg,#4A2D3A,#2B1820);border:2px solid var(--gold);box-shadow:0 30px 80px rgba(0,0,0,.55);transform:rotate(-3deg);overflow:hidden;transition:transform .5s}
+.card:hover{transform:rotate(0) scale(1.02)}
+.card::after{content:"";position:absolute;top:-50%;left:-60%;width:40%;height:200%;background:linear-gradient(100deg,transparent,rgba(255,240,200,.25),transparent);transform:rotate(12deg);animation:sheen 4.5s ease-in-out infinite}
+@keyframes sheen{0%,55%{left:-60%}100%{left:130%}}
+.card img{height:48px;width:auto;align-self:flex-start}
+.card .l{margin:0;font:800 13px Nunito,sans-serif;letter-spacing:3px;color:var(--gold)}
+.card .s{margin:2px 0 0;font-family:'Balsamiq Sans',sans-serif;font-size:clamp(44px,6vw,70px);line-height:1}
+.card .w{margin:0;font-size:15px;color:var(--muted)}
+.order h2{font-size:clamp(40px,5.5vw,64px)}
+.order .lead{margin:16px 0 24px;font-size:18px}
+.noms{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px}
+.noms button{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font:inherit;font-weight:800;cursor:pointer}
+.noms button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#2B1820}
+.fld{display:block;margin-bottom:24px}
+.fld span{display:block;margin-bottom:8px;font-weight:700;color:var(--gold2)}
+.fld input{width:100%;max-width:380px;min-height:50px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.06);color:#fff;font:inherit;font-size:17px}
+.fld input:focus{outline:none;border-color:var(--gold2);box-shadow:0 0 0 3px rgba(240,217,143,.25)}
+.fld input::placeholder{color:#B596A0}
+
+/* final */
+.fin{text-align:center;padding:130px 0 70px}
+.fin h2{font-size:clamp(46px,8vw,104px)}
+.fin .badge{display:inline-flex;width:1.1em;height:1.1em;vertical-align:-.18em;margin:0 .1em}
+.fin .badge img{width:.62em;height:.62em}
+.fin p{max-width:560px;margin:24px auto 36px;font-size:20px;color:var(--muted)}
+.links{display:flex;flex-direction:column;align-items:center;gap:8px}
+.links a{font-family:'Balsamiq Sans',sans-serif;font-size:clamp(30px,4vw,44px);text-decoration:none;padding:4px 12px;transition:color .25s,transform .25s}
+.links a:hover{color:var(--gold2);transform:scale(1.05)}
+footer{padding:28px 24px 40px;text-align:center;color:var(--muted);font-size:14px;border-top:1px solid var(--line)}
+footer p{margin:0 0 6px}
+footer .demo{color:var(--text);font-weight:700}
+footer a{color:var(--gold2);font-weight:700}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s ease,transform .8s ease}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rv{opacity:1;transform:none;transition:none}.ico,.hint i,.sparks span,.card::after{animation:none}.sparks{display:none}.card,.pill,.rail img{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+<a class="badge" href="./" aria-label="Velvet Nails, на главную"><img src="favicon.svg" alt="" width="30" height="30"></a>
+<div class="top-r"><a class="back" href="./">← Сайт салона</a><a class="pill" href="#order">Подарить</a></div>
+</header>
+
+<main>
+<section class="env" id="env" aria-label="Конверт с подарком">
+<div class="env-stick">
+<canvas id="cv" aria-hidden="true"></canvas>
+<div class="env-shade"></div>
+<div class="env-txt wrap" id="envTxt">
+<h1>Тебе подарок</h1>
+<p>Сертификат в салон Velvet Nails. Листай, чтобы открыть конверт.</p>
+</div>
+<div class="env-end wrap" id="envEnd">
+<h2>Время для себя</h2>
+<p>Красивые ногти и пара часов спокойствия.</p>
+<a class="pill gold" href="#about">Что внутри</a>
+</div>
+<div class="hint" id="hint">Листай вниз<i></i></div>
+<div class="prog" id="prog"></div>
+</div>
+</section>
+
+<div class="sky">
+<div class="sparks" id="sparks" aria-hidden="true"></div>
+
+<section class="blk" id="about">
+<div class="ico" style="right:7%;top:70px" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="6" width="16" height="16" rx="3"/><path d="M27 22h10v6H27z"/><path d="M20 28h24a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4z"/><path d="M22 40h20"/></svg><b>лак</b></div>
+<div class="wrap">
+<h2 class="big rv">Маникюр <img class="inl" src="photos/portfolio/alina/manicure-4-thumb.webp" alt="" width="400" height="400"> твоей<br>мечты</h2>
+<p class="lead rv">Любая услуга салона на выбор: маникюр, гель-лак, наращивание или педикюр. Без спешки и с заботой.</p>
+<div class="btns rv"><a class="pill" href="#order">Выбрать номинал</a><a class="pill ghost" href="#inside">Что внутри</a></div>
+</div>
+</section>
+
+<section class="blk" id="inside">
+<div class="ico hide-m" style="left:5%;top:30px" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 52 48 10a4 4 0 0 1 6 5L20 57z"/><path d="M40 20l6 5M34 28l6 5M28 36l6 5"/></svg><b>пилочка</b></div>
+<div class="wrap">
+<h2 class="big rv">Что внутри <img class="inl" src="photos/portfolio/dana/design-3-thumb.webp" alt="" width="400" height="400"> конверта</h2>
+<div class="stats">
+<div class="stat rv"><div class="n">6</div><p>услуг на выбор: от классики до наращивания</p></div>
+<div class="stat rv"><div class="n">3</div><p>мастера, у каждой своё направление</p></div>
+<div class="stat rv"><div class="n">3 мес.</div><p>действует сертификат, можно не спешить</p></div>
+<div class="stat rv"><div class="n">1</div><p>сообщение в WhatsApp, чтобы записаться</p></div>
+</div>
+</div>
+</section>
+
+<section class="blk" id="look">
+<div class="ico" style="right:6%;top:40px" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M40 8l16 16-22 22-10 2 2-10z"/><path d="M24 40 10 54"/><path d="M36 12l16 16"/></svg><b>кисть</b></div>
+<div class="wrap">
+<div class="ghead rv"><h2>Как это выглядит</h2>
+<div class="chips" role="group" aria-label="Фильтр работ"><button type="button" data-f="all" aria-pressed="true">Всё</button><button type="button" data-f="m" aria-pressed="false">Маникюр</button><button type="button" data-f="d" aria-pressed="false">Дизайн</button><button type="button" data-f="p" aria-pressed="false">Педикюр</button></div></div>
+<div class="rail" id="rail">
+<figure data-c="m"><img src="photos/portfolio/alina/manicure-3-thumb.webp" alt="Маникюр" loading="lazy" width="400" height="400"><figcaption>Маникюр</figcaption></figure>
+<figure data-c="d"><img src="photos/portfolio/alina/design-4-thumb.webp" alt="Дизайн" loading="lazy" width="400" height="400"><figcaption>Дизайн</figcaption></figure>
+<figure data-c="m"><img src="photos/portfolio/dana/gel-3-thumb.webp" alt="Гель-лак" loading="lazy" width="400" height="400"><figcaption>Гель-лак</figcaption></figure>
+<figure data-c="p"><img src="photos/portfolio/elvira/pedicure-1-thumb.webp" alt="Педикюр" loading="lazy" width="400" height="400"><figcaption>Педикюр</figcaption></figure>
+<figure data-c="d"><img src="photos/portfolio/dana/design-1-thumb.webp" alt="Дизайн" loading="lazy" width="400" height="400"><figcaption>Дизайн</figcaption></figure>
+<figure data-c="m"><img src="photos/portfolio/elvira/extensions-1-thumb.webp" alt="Наращивание" loading="lazy" width="400" height="400"><figcaption>Наращивание</figcaption></figure>
+<figure data-c="p"><img src="photos/portfolio/elvira/pedicure-2-thumb.webp" alt="Педикюр" loading="lazy" width="400" height="400"><figcaption>Педикюр</figcaption></figure>
+<figure data-c="d"><img src="photos/portfolio/dana/design-4-thumb.webp" alt="Дизайн" loading="lazy" width="400" height="400"><figcaption>Дизайн</figcaption></figure>
+<figure data-c="m"><img src="photos/portfolio/alina/manicure-6-thumb.webp" alt="Маникюр" loading="lazy" width="400" height="400"><figcaption>Маникюр</figcaption></figure>
+<figure data-c="p"><img src="photos/portfolio/elvira/pedicure-3-thumb.webp" alt="Педикюр" loading="lazy" width="400" height="400"><figcaption>Педикюр</figcaption></figure>
+</div>
+</div>
+</section>
+
+<section class="blk" id="day">
+<div class="ico" style="right:6%;top:40px" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="24" rx="16" ry="18"/><path d="M32 42v14M24 56h16"/><path d="M24 18a8 8 0 0 1 6-6"/></svg><b>зеркальце</b></div>
+<div class="wrap">
+<h2 class="big rv">Твой день <img class="inl" src="photos/before-after/manicure-after.webp" alt="" width="1200" height="675"> красоты</h2>
+<div class="day">
+<div class="step rv"><div class="ph"><img src="photos/pedicure.webp" alt="Уютное кресло в салоне" loading="lazy" width="720" height="540"></div><div><div class="t">Шаг 1</div><h3>Встречаем с чаем</h3><p>Приходишь в удобное время, устраиваешься в мягком кресле. Никакой очереди.</p></div></div>
+<div class="step rv"><div class="ph"><img src="photos/gel.webp" alt="Выбор цвета покрытия" loading="lazy" width="720" height="540"></div><div><div class="t">Шаг 2</div><h3>Выбираем цвет</h3><p>Мастер поможет подобрать оттенок и форму, которые подойдут именно тебе.</p></div></div>
+<div class="step rv"><div class="ph"><img src="photos/hardware.webp" alt="Процедура маникюра" loading="lazy" width="720" height="540"></div><div><div class="t">Шаг 3</div><h3>Расслабляешься</h3><p>Стерильные инструменты, качественные материалы и спокойная музыка.</p></div></div>
+<div class="step rv"><div class="ph"><img src="photos/before-after/manicure-after.webp" alt="Готовый маникюр" loading="lazy" width="1200" height="675"></div><div><div class="t">Шаг 4</div><h3>Готово!</h3><p>Красивые ногти на несколько недель и фото на память.</p></div></div>
+</div>
+</div>
+</section>
+
+<section class="blk" id="order">
+<div class="wrap order">
+<div class="card rv" aria-hidden="true"><img src="logo.svg" alt="" width="151" height="48"><div><p class="l">ПОДАРОЧНЫЙ СЕРТИФИКАТ</p><p class="s" id="sum">10 000 ₸</p></div><p class="w" id="who">Velvet Nails · Экибастуз</p></div>
+<div class="rv">
+<h2>Подари красоту</h2>
+<p class="lead">Выбери номинал и напиши имя, мы подготовим сертификат и пришлём его в WhatsApp.</p>
+<div class="noms" role="group" aria-label="Номинал сертификата"><button type="button" data-s="5 000" aria-pressed="false">5 000 ₸</button><button type="button" data-s="10 000" aria-pressed="true">10 000 ₸</button><button type="button" data-s="15 000" aria-pressed="false">15 000 ₸</button><button type="button" data-s="20 000" aria-pressed="false">20 000 ₸</button></div>
+<label class="fld"><span>Кому подарок</span><input id="name" type="text" maxlength="30" placeholder="Например, Анне" autocomplete="off"></label>
+<a class="pill gold" id="wa" href="https://wa.me/77000000000" target="_blank" rel="noopener">Подарить в WhatsApp</a>
+</div>
+</div>
+</section>
+
+<section class="fin">
+<div class="wrap">
+<h2 class="rv">До встречи <span class="badge"><img src="favicon.svg" alt="" width="40" height="40"></span> в салоне</h2>
+<p class="rv">Чтобы записаться, напиши в WhatsApp и скажи, что у тебя сертификат. Остальное мы возьмём на себя.</p>
+<div class="links rv"><a href="https://wa.me/77000000000" target="_blank" rel="noopener">WhatsApp</a><a href="./#booking">Записаться онлайн</a><a href="./">Сайт салона</a></div>
+</div>
+</section>
+</div>
+</main>
+
+<footer>
+<p class="demo">Демо-проект для портфолио. Салон вымышленный.</p>
+<p>Связаться с автором: <a href="mailto:raff_1986@mail.ru">raff_1986@mail.ru</a></p>
+<p>© Velvet Nails, Экибастуз</p>
+</footer>
+
+<script>
+(function(){
+  var N=61, cv=document.getElementById('cv'), ctx=cv.getContext('2d'), env=document.getElementById('env');
+  var frames=new Array(N), cur=-1, want=0;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function src(i){return 'gift/frames/f'+String(i).padStart(3,'0')+'.webp'}
+  function load(i){if(frames[i])return frames[i];var im=new Image();im.decoding='async';im.src=src(i);im.onload=function(){if(i===want)draw(i)};frames[i]=im;return im}
+  function size(){var d=Math.min(window.devicePixelRatio||1,2);cv.width=cv.clientWidth*d;cv.height=cv.clientHeight*d;cur=-1;draw(want)}
+  function nearest(i){for(var k=0;k<N;k++){var a=i-k,b=i+k;if(a>=0&&frames[a]&&frames[a].complete&&frames[a].naturalWidth)return frames[a];if(b<N&&frames[b]&&frames[b].complete&&frames[b].naturalWidth)return frames[b]}return null}
+  function draw(i){
+    var im=frames[i]&&frames[i].complete&&frames[i].naturalWidth?frames[i]:nearest(i); if(!im)return;
+    var W=cv.width,H=cv.height,iw=im.naturalWidth,ih=im.naturalHeight,s=Math.max(W/iw,H/ih),w=iw*s,h=ih*s;
+    if(W/H<0.9){
+      ctx.filter='blur(18px) brightness(.55)'; ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h); ctx.filter='none';
+      var s2=W/iw*1.35,w2=iw*s2,h2=ih*s2; ctx.drawImage(im,(W-w2)/2,H*0.42-h2/2,w2,h2);
+      var y1=H*0.42-h2/2,y2=y1+h2,f=h2*0.18,g=ctx.createLinearGradient(0,y1,0,y1+f);
+      g.addColorStop(0,'rgba(20,9,14,1)');g.addColorStop(1,'rgba(20,9,14,0)');ctx.fillStyle=g;ctx.fillRect(0,y1-2,W,f+2);
+      g=ctx.createLinearGradient(0,y2-f,0,y2);g.addColorStop(0,'rgba(20,9,14,0)');g.addColorStop(1,'rgba(20,9,14,1)');ctx.fillStyle=g;ctx.fillRect(0,y2-f,W,f+2);
+      ctx.fillStyle='#14090e';ctx.fillRect(0,0,W,y1);ctx.fillRect(0,y2,W,H-y2);
+    } else ctx.drawImage(im,(W-w)/2,(H-h)/2,w,h);
+    cur=i;
+  }
+  load(0); if(reduce){want=N-1;load(N-1)}
+  window.addEventListener('load',function(){for(var i=1;i<N;i++)load(i)});
+  var txt=document.getElementById('envTxt'),end=document.getElementById('envEnd'),hint=document.getElementById('hint'),prog=document.getElementById('prog'),top=document.getElementById('top');
+  function onScroll(){
+    var r=env.getBoundingClientRect(),total=env.offsetHeight-window.innerHeight;
+    var p=Math.min(1,Math.max(0,-r.top/total));
+    if(!reduce){want=Math.min(N-1,Math.round(p*(N-1)));if(want!==cur)draw(want)}
+    txt.classList.toggle('out',p>.08); hint.style.opacity=p>.05?0:1;
+    end.classList.toggle('in',p>.9); prog.style.width=(p*100)+'%';
+    top.classList.toggle('solid',r.bottom<80);
+  }
+  window.addEventListener('scroll',function(){requestAnimationFrame(onScroll)},{passive:true});
+  window.addEventListener('resize',size); size(); onScroll();
+})();
+(function(){
+  var sp=document.getElementById('sparks'); if(!sp||matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  for(var i=0;i<26;i++){var s=document.createElement('span');s.style.left=(Math.random()*100)+'%';var z=3+Math.random()*6;s.style.width=s.style.height=z+'px';s.style.animationDuration=(9+Math.random()*12)+'s';s.style.animationDelay=(-Math.random()*20)+'s';sp.appendChild(s)}
+})();
+(function(){
+  var els=document.querySelectorAll('.rv'); if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}
+  var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.15});
+  els.forEach(function(e){io.observe(e)});
+})();
+(function(){
+  var chips=document.querySelectorAll('.chips button'), figs=document.querySelectorAll('#rail figure');
+  chips.forEach(function(c){c.addEventListener('click',function(){
+    var f=c.getAttribute('data-f');
+    chips.forEach(function(x){x.setAttribute('aria-pressed',String(x===c))});
+    figs.forEach(function(g){g.hidden=!(f==='all'||g.getAttribute('data-c')===f)});
+    document.getElementById('rail').scrollTo({left:0,behavior:'smooth'});
+  })});
+})();
+(function(){
+  var cur='10 000', nb=document.querySelectorAll('.noms button'), sum=document.getElementById('sum'), who=document.getElementById('who'), nm=document.getElementById('name'), wa=document.getElementById('wa');
+  function upd(){
+    var n=nm.value.trim();
+    sum.textContent=cur+' ₸';
+    who.textContent=n?'Для: '+n:'Velvet Nails · Экибастуз';
+    nb.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-s')===cur))});
+    var t='Здравствуйте! Хочу подарить сертификат Velvet Nails на '+cur+' ₸'+(n?' для: '+n:'')+'.';
+    wa.href='https://wa.me/77000000000?text='+encodeURIComponent(t);
+  }
+  nb.forEach(function(b){b.addEventListener('click',function(){cur=b.getAttribute('data-s');upd()})});
+  nm.addEventListener('input',upd); upd();
+})();
+</script>
+</body>
+</html>
