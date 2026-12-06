@@ -185,6 +185,36 @@ body.pf-lock{overflow:hidden}
 .pf-count{position:absolute;bottom:22px;left:0;right:0;text-align:center;color:var(--muted);font-weight:600}
 @media(max-width:600px){.pf-in{padding:18px}.pf-head h3{font-size:28px}.pf-grid{grid-template-columns:repeat(2,1fr)}.pf-view img{max-width:100%;max-height:calc(100% - 160px)}.pf-prev,.pf-next{top:auto;bottom:16px;transform:none}.pf-count{bottom:32px}}
 @media(prefers-reduced-motion:reduce){.pf-grid img,.pf-grid button{transition:none}}
+.cb-btn{position:fixed;right:24px;bottom:100px;z-index:50;width:60px;height:60px;border-radius:50%;background:#3A222D;border:1px solid var(--accent);color:#F0D98F;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .25s,box-shadow .3s}
+.cb-btn:hover{transform:scale(1.08);box-shadow:0 0 0 2px rgba(240,217,143,.4),0 0 26px rgba(201,162,75,.6)}
+.cb{position:fixed;right:24px;bottom:100px;z-index:60;width:min(380px,calc(100vw - 32px));height:min(580px,calc(100vh - 124px));display:flex;flex-direction:column;background:#2B1820;border:1px solid var(--accent);border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden}
+.cb[hidden]{display:none}
+.cb-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:#3A222D;border-bottom:1px solid var(--line)}
+.cb-head img{width:40px;height:40px;border-radius:50%;border:1px solid var(--accent);background:#2B1820;flex:none}
+.cb-head b{display:block;font-size:16px}
+.cb-head small{display:block;color:var(--muted);font-size:12px}
+.cb-head small::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#7BD88F;vertical-align:middle}
+.cb-x{margin-left:auto;flex:none;width:44px;height:44px;border:0;border-radius:50%;background:transparent;color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center}
+.cb-x:hover{color:var(--accent)}
+.cb-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
+.cb-msg{max-width:86%;padding:10px 14px;border-radius:14px;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.cb-bot{align-self:flex-start;background:#3A222D;border:1px solid var(--line);border-bottom-left-radius:4px}
+.cb-me{align-self:flex-end;background:var(--accent);color:#2B1820;font-weight:600;border-bottom-right-radius:4px}
+.cb-msg ul{margin:6px 0 0;padding:0;list-style:none}
+.cb-msg li{display:flex;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--line)}
+.cb-msg li:last-child{border-bottom:0}
+.cb-msg li b{white-space:nowrap;color:#F0D98F}
+.cb-msg p{margin:0}.cb-msg p+p{margin-top:6px}
+.cb-dots{display:inline-flex;gap:4px;padding:4px 0}
+.cb-dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:cbd 1s infinite ease-in-out}
+.cb-dots i:nth-child(2){animation-delay:.15s}.cb-dots i:nth-child(3){animation-delay:.3s}
+@keyframes cbd{0%,80%,100%{opacity:.3;transform:translateY(0)}40%{opacity:1;transform:translateY(-3px)}}
+.cb-opts{display:flex;flex-wrap:wrap;gap:8px;padding:12px 16px 16px;border-top:1px solid var(--line);max-height:46%;overflow-y:auto}
+.cb-opts button,.cb-opts a{display:inline-flex;align-items:center;min-height:40px;padding:0 14px;border:1px solid var(--accent);border-radius:20px;background:transparent;color:#F0D98F;font:inherit;font-size:14px;font-weight:600;text-decoration:none;cursor:pointer;transition:background .2s,color .2s}
+.cb-opts button:hover,.cb-opts a:hover{background:var(--accent);color:#2B1820}
+.cb-opts .cb-main{background:var(--accent);color:#2B1820}
+@media(max-width:700px){.cb-btn{right:16px;bottom:88px}.cb{right:8px;left:8px;bottom:8px;width:auto;height:min(620px,calc(100vh - 16px));height:min(620px,calc(100dvh - 16px))}}
+@media(prefers-reduced-motion:reduce){.cb-dots i{animation:none;opacity:.7}.cb-btn,.cb-opts button,.cb-opts a{transition:none}.cb-log{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -313,6 +343,12 @@ body.pf-lock{overflow:hidden}
 </dialog>
 
 <footer>© Velvet Nails, Экибастуз</footer>
+<button type="button" class="cb-btn" id="cb-btn" aria-label="Чат-помощник" aria-expanded="false" aria-controls="cb"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01" stroke-width="2.6"/></svg></button>
+<section class="cb" id="cb" role="dialog" aria-label="Чат-помощник" hidden>
+<div class="cb-head"><img src="favicon.svg" alt=""><div><b>Помощник Velvet Nails</b><small>Отвечает сразу</small></div><button type="button" class="cb-x" id="cb-x" aria-label="Закрыть"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+<div class="cb-log" id="cb-log" aria-live="polite"></div>
+<div class="cb-opts" id="cb-opts"></div>
+</section>
 <a class="wa" href="https://wa.me/77000000000" target="_blank" rel="noopener" aria-label="Записаться через WhatsApp">
 <svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c.3 2.6 2.9 5.2 5.5 5.5l1.2-1.4-2-1-.9.8c-1-.4-2-1.4-2.4-2.4l.8-.9-1-2z" fill="currentColor" stroke="none"/></svg>
 </a>
@@ -332,7 +368,7 @@ body.pf-lock{overflow:hidden}
 </script>
 <script>
 window.VN=(function(){
-  var D={"Velvet Nails, Экибастуз": "Velvet Nails, Екібастұз", "Velvet Nails, на главную": "Velvet Nails, басты бетке", "Услуги": "Қызметтер", "О студии": "Студия туралы", "Мастера": "Шеберлер", "Запись": "Жазылу", "Контакты": "Байланыс", "Маникюр и педикюр в Экибастузе": "Екібастұздағы маникюр және педикюр", "Аккуратные ногти,": "Ұқыпты тырнақтар —", "о которых не нужно думать неделями": "апталар бойы еш алаңдатпайды", "Стерильные инструменты, качественные материалы и мастера, которые слушают ваши пожелания.": "Зарарсыздандырылған құралдар, сапалы материалдар және тілегіңізді тыңдайтын шеберлер.", "Записаться онлайн": "Онлайн жазылу", "Услуги и цены": "Қызметтер мен бағалар", "Записаться": "Жазылу", "Почему выбирают нас": "Неге бізді таңдайды", "Чистота": "Тазалық", "Инструменты проходят обработку после каждого клиента.": "Құралдар әр клиенттен кейін өңделеді.", "Материалы": "Материалдар", "Работаем с проверенными брендами гель-лаков и баз.": "Гель-лак пен базаның сенімді брендтерімен жұмыс істейміз.", "Запись без ожидания": "Күтусіз жазылу", "Приходите в удобное время: мы начинаем вовремя.": "Өзіңізге ыңғайлы уақытта келіңіз: біз уақытында бастаймыз.", "Отзывы": "Пікірлер", "Нюдовый маникюр": "Нюд маникюр", "Дизайн с надписью": "Жазуы бар дизайн", "Наращивание, градиент": "Ұзарту, градиент", "«Очень аккуратный маникюр, держится уже третью неделю. Мастер внимательная и всё объяснила.»": "«Өте ұқыпты маникюр, үшінші апта бойы тұр. Шебер мұқият, бәрін түсіндіріп берді.»", "«Уютно и чисто, записалась на удобное время и не ждала ни минуты. Дизайн получился именно такой, как хотела.»": "«Жайлы әрі таза, ыңғайлы уақытқа жазылып, бір минут та күткен жоқпын. Дизайн дәл өзім қалағандай шықты.»", "«Делала наращивание, форма идеальная. Обязательно приду ещё.»": "«Тырнақ ұзарттым, пішіні мінсіз. Міндетті түрде тағы келемін.»", "«Первый раз делала педикюр в салоне — очень аккуратно и совсем не больно. Пятки как новые, покрытие держится уже месяц.»": "«Салонда алғаш рет педикюр жасаттым — өте ұқыпты әрі мүлдем ауыртпады. Өкшелерім жап-жаңадай, жабыны бір ай бойы тұр.»", "Смотреть портфолио": "Портфолионы көру", "Портфолио": "Портфолио", "Маникюр": "Маникюр", "Дизайн": "Дизайн", "Гель-лак": "Гель-лак", "Наращивание": "Ұзарту", "Закрыть": "Жабу", "Предыдущее фото": "Алдыңғы фото", "Следующее фото": "Келесі фото", "Примеры работ из открытых источников. Скоро здесь появятся настоящие работы мастера.": "Ашық дереккөздерден алынған жұмыс үлгілері. Жақында мұнда шебердің нағыз жұмыстары пайда болады.", "Пример отзыва": "Пікір үлгісі", "Ваш мастер": "Сіздің шеберіңіз", "Мастер Алина": "Шебер Алина", "Мастер Дана": "Шебер Дана", "Мастер Эльвира": "Шебер Эльвира", "Наши мастера": "Біздің шеберлер", "Выберите мастера и запишитесь к нему напрямую.": "Шеберді таңдап, оған тікелей жазылыңыз.", "Маникюр и дизайн": "Маникюр және дизайн", "Аккуратная форма, ровное покрытие, бережная работа с кутикулой и дизайн по вашей идее.": "Ұқыпты пішін, біркелкі жабын, кутикуламен абайлап жұмыс және сіздің идеяңыз бойынша дизайн.", "Гель-лак и дизайн": "Гель-лак және дизайн", "Стойкое покрытие гель-лаком, рисунки, надписи и френч.": "Төзімді гель-лак жабыны, суреттер, жазулар және френч.", "Наращивание и педикюр": "Ұзарту және педикюр", "Наращивание и коррекция формы, градиенты, аккуратный педикюр.": "Тырнақ ұзарту және пішінді түзету, градиенттер, ұқыпты педикюр.", "Записаться к Алине": "Алинаға жазылу", "Записаться к Дане": "Данаға жазылу", "Записаться к Эльвире": "Эльвираға жазылу", "Онлайн-запись": "Онлайн жазылу", "Выберите процедуру, мастера и удобное время. Мы подтвердим запись и ждём вас в студии.": "Рәсімді, шеберді және ыңғайлы уақытты таңдаңыз. Біз жазылуды растап, сізді студияда күтеміз.", "Процедура": "Рәсім", "Выберите процедуру": "Рәсімді таңдаңыз", "Мастер": "Шебер", "Любой": "Кез келген", "свободный мастер": "бос шебер", "маникюр, дизайн": "маникюр, дизайн", "гель-лак, дизайн": "гель-лак, дизайн", "наращивание, педикюр": "ұзарту, педикюр", "Ваше имя": "Атыңыз", "Телефон": "Телефон", "Например, Анна": "Мысалы, Анна", "Дата": "Күні", "Время": "Уақыты", "Свободное время": "Бос уақыт", "Сначала выберите дату.": "Алдымен күнді таңдаңыз.", "Запись доступна на 60 дней вперёд.": "Жазылу 60 күн алдын ала ғана қолжетімді.", "Выбрано время: ": "Таңдалған уақыт: ", "Выберите время. Зачёркнутое занято.": "Уақытты таңдаңыз. Сызылғаны бос емес.", "На эту дату свободного времени нет, выберите другой день.": "Бұл күнге бос уақыт жоқ, басқа күнді таңдаңыз.", "Выберите процедуру.": "Рәсімді таңдаңыз.", "Выберите дату записи.": "Жазылу күнін таңдаңыз.", "Выберите время.": "Уақытты таңдаңыз.", "Укажите ваше имя.": "Атыңызды жазыңыз.", "Укажите телефон, чтобы мы могли подтвердить запись.": "Жазылуды растауымыз үшін телефоныңызды жазыңыз.", "Отправить в WhatsApp": "WhatsApp-қа жіберу", "Записаться ещё": "Тағы жазылу", "Экибастуз, ул. Примерная, 1": "Екібастұз, Примерная к-сі, 1", "Телефон / WhatsApp": "Телефон / WhatsApp", "Часы работы": "Жұмыс уақыты", "Ежедневно, 10:00–20:00": "Күн сайын, 10:00–20:00", "Открыть в 2ГИС": "2ГИС-те ашу", "© Velvet Nails, Экибастуз": "© Velvet Nails, Екібастұз", "Записаться через WhatsApp": "WhatsApp арқылы жазылу", "Маникюр, гель-лак, наращивание и педикюр в Экибастузе. Запись по телефону.": "Екібастұзда маникюр, гель-лак, тырнақ ұзарту және педикюр. Телефон арқылы жазылу.", "Классический маникюр": "Классикалық маникюр", "Аппаратный маникюр": "Аппараттық маникюр", "Покрытие гель-лаком": "Гель-лак жабыны", "Наращивание ногтей": "Тырнақ ұзарту", "Дизайн ногтей": "Тырнақ дизайны", "Педикюр": "Педикюр", "от 200 ₸ / ноготь": "200 ₸-ден / бір тырнақ", "Классический маникюр — 4 000 ₸": "Классикалық маникюр — 4 000 ₸", "Аппаратный маникюр — 5 000 ₸": "Аппараттық маникюр — 5 000 ₸", "Покрытие гель-лаком — 7 000 ₸": "Гель-лак жабыны — 7 000 ₸", "Наращивание ногтей — 10 000 ₸": "Тырнақ ұзарту — 10 000 ₸", "Дизайн ногтей — от 200 ₸ / ноготь": "Тырнақ дизайны — 200 ₸-ден / бір тырнақ", "Педикюр — 8 000 ₸": "Педикюр — 8 000 ₸"};
+  var D={"Velvet Nails, Экибастуз": "Velvet Nails, Екібастұз", "Velvet Nails, на главную": "Velvet Nails, басты бетке", "Услуги": "Қызметтер", "О студии": "Студия туралы", "Мастера": "Шеберлер", "Запись": "Жазылу", "Контакты": "Байланыс", "Маникюр и педикюр в Экибастузе": "Екібастұздағы маникюр және педикюр", "Аккуратные ногти,": "Ұқыпты тырнақтар —", "о которых не нужно думать неделями": "апталар бойы еш алаңдатпайды", "Стерильные инструменты, качественные материалы и мастера, которые слушают ваши пожелания.": "Зарарсыздандырылған құралдар, сапалы материалдар және тілегіңізді тыңдайтын шеберлер.", "Записаться онлайн": "Онлайн жазылу", "Услуги и цены": "Қызметтер мен бағалар", "Записаться": "Жазылу", "Почему выбирают нас": "Неге бізді таңдайды", "Чистота": "Тазалық", "Инструменты проходят обработку после каждого клиента.": "Құралдар әр клиенттен кейін өңделеді.", "Материалы": "Материалдар", "Работаем с проверенными брендами гель-лаков и баз.": "Гель-лак пен базаның сенімді брендтерімен жұмыс істейміз.", "Запись без ожидания": "Күтусіз жазылу", "Приходите в удобное время: мы начинаем вовремя.": "Өзіңізге ыңғайлы уақытта келіңіз: біз уақытында бастаймыз.", "Отзывы": "Пікірлер", "Нюдовый маникюр": "Нюд маникюр", "Дизайн с надписью": "Жазуы бар дизайн", "Наращивание, градиент": "Ұзарту, градиент", "«Очень аккуратный маникюр, держится уже третью неделю. Мастер внимательная и всё объяснила.»": "«Өте ұқыпты маникюр, үшінші апта бойы тұр. Шебер мұқият, бәрін түсіндіріп берді.»", "«Уютно и чисто, записалась на удобное время и не ждала ни минуты. Дизайн получился именно такой, как хотела.»": "«Жайлы әрі таза, ыңғайлы уақытқа жазылып, бір минут та күткен жоқпын. Дизайн дәл өзім қалағандай шықты.»", "«Делала наращивание, форма идеальная. Обязательно приду ещё.»": "«Тырнақ ұзарттым, пішіні мінсіз. Міндетті түрде тағы келемін.»", "«Первый раз делала педикюр в салоне — очень аккуратно и совсем не больно. Пятки как новые, покрытие держится уже месяц.»": "«Салонда алғаш рет педикюр жасаттым — өте ұқыпты әрі мүлдем ауыртпады. Өкшелерім жап-жаңадай, жабыны бір ай бойы тұр.»", "Смотреть портфолио": "Портфолионы көру", "Портфолио": "Портфолио", "Маникюр": "Маникюр", "Дизайн": "Дизайн", "Гель-лак": "Гель-лак", "Наращивание": "Ұзарту", "Закрыть": "Жабу", "Предыдущее фото": "Алдыңғы фото", "Следующее фото": "Келесі фото", "Примеры работ из открытых источников. Скоро здесь появятся настоящие работы мастера.": "Ашық дереккөздерден алынған жұмыс үлгілері. Жақында мұнда шебердің нағыз жұмыстары пайда болады.", "Чат-помощник": "Чат-көмекші", "Помощник Velvet Nails": "Velvet Nails көмекшісі", "Отвечает сразу": "Бірден жауап береді", "Здравствуйте! Я помощник салона Velvet Nails. Чем могу помочь?": "Сәлеметсіз бе! Мен Velvet Nails салонының көмекшісімін. Қалай көмектесе аламын?", "Цены": "Бағалар", "Адрес и часы работы": "Мекенжай және жұмыс уақыты", "Частые вопросы": "Жиі қойылатын сұрақтар", "Написать в WhatsApp": "WhatsApp-қа жазу", "Наши цены:": "Біздің бағалар:", "Выберите процедуру:": "Рәсімді таңдаңыз:", "Отлично! Открываю форму записи, процедура уже выбрана. Осталось выбрать мастера, дату и время.": "Тамаша! Жазылу формасын ашамын, рәсім таңдалды. Шеберді, күнді және уақытты таңдау қалды.", "У нас работают три мастера. Можно посмотреть портфолио каждой:": "Бізде үш шебер жұмыс істейді. Әрқайсысының портфолиосын көруге болады:", "Адрес": "Мекенжай", "Позвонить": "Қоңырау шалу", "Нажмите кнопку ниже, чтобы написать нам в WhatsApp.": "WhatsApp-қа жазу үшін төмендегі түймені басыңыз.", "Чем ещё помочь?": "Тағы немен көмектесейін?", "В меню": "Мәзірге", "Выберите вопрос:": "Сұрақты таңдаңыз:", "Сколько держится гель-лак?": "Гель-лак қанша уақыт тұрады?", "Обычно 2–3 недели. Срок зависит от того, как быстро растут ногти, и от ухода.": "Әдетте 2–3 апта. Бұл тырнақтың өсу жылдамдығына және күтімге байланысты.", "Инструменты стерильные?": "Құралдар зарарсыздандырылған ба?", "Да. Инструменты проходят обработку после каждого клиента.": "Иә. Құралдар әр клиенттен кейін өңделеді.", "Можно выбрать мастера?": "Шеберді таңдауға бола ма?", "Да. В форме записи можно выбрать конкретного мастера или любого свободного.": "Иә. Жазылу формасында нақты шеберді немесе кез келген бос шеберді таңдауға болады.", "Открываю портфолио.": "Портфолионы ашамын.", "Пример отзыва": "Пікір үлгісі", "Ваш мастер": "Сіздің шеберіңіз", "Мастер Алина": "Шебер Алина", "Мастер Дана": "Шебер Дана", "Мастер Эльвира": "Шебер Эльвира", "Наши мастера": "Біздің шеберлер", "Выберите мастера и запишитесь к нему напрямую.": "Шеберді таңдап, оған тікелей жазылыңыз.", "Маникюр и дизайн": "Маникюр және дизайн", "Аккуратная форма, ровное покрытие, бережная работа с кутикулой и дизайн по вашей идее.": "Ұқыпты пішін, біркелкі жабын, кутикуламен абайлап жұмыс және сіздің идеяңыз бойынша дизайн.", "Гель-лак и дизайн": "Гель-лак және дизайн", "Стойкое покрытие гель-лаком, рисунки, надписи и френч.": "Төзімді гель-лак жабыны, суреттер, жазулар және френч.", "Наращивание и педикюр": "Ұзарту және педикюр", "Наращивание и коррекция формы, градиенты, аккуратный педикюр.": "Тырнақ ұзарту және пішінді түзету, градиенттер, ұқыпты педикюр.", "Записаться к Алине": "Алинаға жазылу", "Записаться к Дане": "Данаға жазылу", "Записаться к Эльвире": "Эльвираға жазылу", "Онлайн-запись": "Онлайн жазылу", "Выберите процедуру, мастера и удобное время. Мы подтвердим запись и ждём вас в студии.": "Рәсімді, шеберді және ыңғайлы уақытты таңдаңыз. Біз жазылуды растап, сізді студияда күтеміз.", "Процедура": "Рәсім", "Выберите процедуру": "Рәсімді таңдаңыз", "Мастер": "Шебер", "Любой": "Кез келген", "свободный мастер": "бос шебер", "маникюр, дизайн": "маникюр, дизайн", "гель-лак, дизайн": "гель-лак, дизайн", "наращивание, педикюр": "ұзарту, педикюр", "Ваше имя": "Атыңыз", "Телефон": "Телефон", "Например, Анна": "Мысалы, Анна", "Дата": "Күні", "Время": "Уақыты", "Свободное время": "Бос уақыт", "Сначала выберите дату.": "Алдымен күнді таңдаңыз.", "Запись доступна на 60 дней вперёд.": "Жазылу 60 күн алдын ала ғана қолжетімді.", "Выбрано время: ": "Таңдалған уақыт: ", "Выберите время. Зачёркнутое занято.": "Уақытты таңдаңыз. Сызылғаны бос емес.", "На эту дату свободного времени нет, выберите другой день.": "Бұл күнге бос уақыт жоқ, басқа күнді таңдаңыз.", "Выберите процедуру.": "Рәсімді таңдаңыз.", "Выберите дату записи.": "Жазылу күнін таңдаңыз.", "Выберите время.": "Уақытты таңдаңыз.", "Укажите ваше имя.": "Атыңызды жазыңыз.", "Укажите телефон, чтобы мы могли подтвердить запись.": "Жазылуды растауымыз үшін телефоныңызды жазыңыз.", "Отправить в WhatsApp": "WhatsApp-қа жіберу", "Записаться ещё": "Тағы жазылу", "Экибастуз, ул. Примерная, 1": "Екібастұз, Примерная к-сі, 1", "Телефон / WhatsApp": "Телефон / WhatsApp", "Часы работы": "Жұмыс уақыты", "Ежедневно, 10:00–20:00": "Күн сайын, 10:00–20:00", "Открыть в 2ГИС": "2ГИС-те ашу", "© Velvet Nails, Экибастуз": "© Velvet Nails, Екібастұз", "Записаться через WhatsApp": "WhatsApp арқылы жазылу", "Маникюр, гель-лак, наращивание и педикюр в Экибастузе. Запись по телефону.": "Екібастұзда маникюр, гель-лак, тырнақ ұзарту және педикюр. Телефон арқылы жазылу.", "Классический маникюр": "Классикалық маникюр", "Аппаратный маникюр": "Аппараттық маникюр", "Покрытие гель-лаком": "Гель-лак жабыны", "Наращивание ногтей": "Тырнақ ұзарту", "Дизайн ногтей": "Тырнақ дизайны", "Педикюр": "Педикюр", "от 200 ₸ / ноготь": "200 ₸-ден / бір тырнақ", "Классический маникюр — 4 000 ₸": "Классикалық маникюр — 4 000 ₸", "Аппаратный маникюр — 5 000 ₸": "Аппараттық маникюр — 5 000 ₸", "Покрытие гель-лаком — 7 000 ₸": "Гель-лак жабыны — 7 000 ₸", "Наращивание ногтей — 10 000 ₸": "Тырнақ ұзарту — 10 000 ₸", "Дизайн ногтей — от 200 ₸ / ноготь": "Тырнақ дизайны — 200 ₸-ден / бір тырнақ", "Педикюр — 8 000 ₸": "Педикюр — 8 000 ₸"};
   var vn={lang:'ru',dict:D};
   vn.t=function(s){return vn.lang==='kk'&&Object.prototype.hasOwnProperty.call(D,s)?D[s]:s};
   return vn;
@@ -478,6 +514,88 @@ window.VN=(function(){
   var sx=null; view.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
   view.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>50)show(cur.i+(dx<0?1:-1)); sx=null});
   document.addEventListener('vn-lang',function(){if(dlg.open)render()});
+})();
+</script>
+<script>
+(function(){
+  var box=document.getElementById('cb'), btn=document.getElementById('cb-btn'); if(!box) return;
+  var log=document.getElementById('cb-log'), opts=document.getElementById('cb-opts'), t=VN.t;
+  var hist=[], curOpts=null, started=false, busy=false;
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var SVC=[].slice.call(document.querySelectorAll('#b-service option[value]')).filter(function(o){return o.value}).map(function(o){return {v:o.value,p:o.getAttribute('data-price')}});
+  var MASTERS=[['Алина','Маникюр и дизайн'],['Дана','Гель-лак и дизайн'],['Эльвира','Наращивание и педикюр']];
+  function draw(){
+    log.innerHTML=hist.map(function(m){return '<div class="cb-msg '+(m.me?'cb-me':'cb-bot')+'">'+(m.me?esc(t(m.text)):m.html())+'</div>'}).join('');
+    if(busy) log.insertAdjacentHTML('beforeend','<div class="cb-msg cb-bot"><span class="cb-dots" aria-label="..."><i></i><i></i><i></i></span></div>');
+    log.scrollTop=log.scrollHeight;
+    opts.innerHTML='';
+    if(curOpts&&!busy) curOpts().forEach(function(o){
+      var el;
+      if(o.href){el=document.createElement('a');el.href=o.href;if(/^https?:/.test(o.href)){el.target='_blank';el.rel='noopener'}}
+      else{el=document.createElement('button');el.type='button'}
+      el.textContent=o.label(); if(o.main) el.className='cb-main';
+      el.addEventListener('click',function(){if(o.go){hist.push({me:true,text:o.key});o.go()}});
+      opts.appendChild(el);
+    });
+  }
+  function say(mk,next){
+    busy=true; curOpts=null; draw();
+    setTimeout(function(){busy=false; hist.push({html:mk}); curOpts=next||menuAgain; draw(); var f=opts.querySelector('button,a'); if(f&&box.contains(document.activeElement)) f.focus()}, 450);
+  }
+  function P(k){return '<p>'+esc(t(k))+'</p>'}
+  function o(key,go,extra){var x={key:key,label:function(){return t(key)},go:go};for(var k in extra)x[k]=extra[k];return x}
+  function back(){return o('В меню',main)}
+  function mainOpts(){return [
+    o('Цены',prices),o('Записаться',book,{main:true}),o('Мастера',masters),
+    o('Адрес и часы работы',where),o('Частые вопросы',faq),o('Написать в WhatsApp',wa)]}
+  function menuAgain(){return mainOpts()}
+  function main(){say(function(){return P('Чем ещё помочь?')},mainOpts)}
+  function prices(){
+    say(function(){return P('Наши цены:')+'<ul>'+SVC.map(function(s){return '<li><span>'+esc(t(s.v))+'</span><b>'+esc(t(s.p))+'</b></li>'}).join('')+'</ul>'},
+      function(){return [o('Записаться',book,{main:true}),back()]});
+  }
+  function book(){
+    say(function(){return P('Выберите процедуру:')},function(){
+      return SVC.map(function(s){return o(s.v,function(){pick(s.v)})}).concat([back()]);
+    });
+  }
+  function pick(v){
+    say(function(){return P('Отлично! Открываю форму записи, процедура уже выбрана. Осталось выбрать мастера, дату и время.')});
+    setTimeout(function(){var a=document.querySelector('.book[data-svc="'+v+'"]'); close(); if(a) a.click()},1400);
+  }
+  function masters(){
+    say(function(){return P('У нас работают три мастера. Можно посмотреть портфолио каждой:')+'<ul>'+MASTERS.map(function(m){return '<li><span>'+esc(m[0])+'</span><b>'+esc(t(m[1]))+'</b></li>'}).join('')+'</ul>'},
+      function(){return MASTERS.map(function(m){
+        return {key:m[0],label:function(){return t('Портфолио')+': '+m[0]},go:function(){
+          say(function(){return P('Открываю портфолио.')});
+          setTimeout(function(){var b=document.querySelector('.pf-open[data-master="'+m[0]+'"]'); close(); if(b) b.click()},1200);
+        }};
+      }).concat([back()])});
+  }
+  function where(){
+    say(function(){return '<p><b>'+esc(t('Адрес'))+':</b> '+esc(t('Экибастуз, ул. Примерная, 1'))+'</p><p><b>'+esc(t('Часы работы'))+':</b> '+esc(t('Ежедневно, 10:00–20:00'))+'</p><p><b>'+esc(t('Телефон'))+':</b> +7 (700) 000-00-00</p>'},
+      function(){return [o('Открыть в 2ГИС',null,{href:'https://2gis.kz/ekibastuz/search/Velvet%20Nails'}),o('Позвонить',null,{href:'tel:+77000000000'}),back()]});
+  }
+  var FAQ=[['Сколько держится гель-лак?','Обычно 2–3 недели. Срок зависит от того, как быстро растут ногти, и от ухода.'],
+    ['Инструменты стерильные?','Да. Инструменты проходят обработку после каждого клиента.'],
+    ['Можно выбрать мастера?','Да. В форме записи можно выбрать конкретного мастера или любого свободного.']];
+  function faq(){say(function(){return P('Выберите вопрос:')},faqOpts)}
+  function faqOpts(){return FAQ.map(function(f){return o(f[0],function(){say(function(){return P(f[1])},faqOpts)})}).concat([back()])}
+  function wa(){
+    say(function(){return P('Нажмите кнопку ниже, чтобы написать нам в WhatsApp.')},
+      function(){return [o('Написать в WhatsApp',null,{href:'https://wa.me/77000000000',main:true}),back()]});
+  }
+  function open(){
+    box.hidden=false; btn.setAttribute('aria-expanded','true');
+    if(!started){started=true; say(function(){return P('Здравствуйте! Я помощник салона Velvet Nails. Чем могу помочь?')},mainOpts)}
+    else draw();
+    setTimeout(function(){var f=opts.querySelector('button,a')||document.getElementById('cb-x'); f.focus()},50);
+  }
+  function close(){box.hidden=true; btn.setAttribute('aria-expanded','false')}
+  btn.addEventListener('click',function(){box.hidden?open():close()});
+  document.getElementById('cb-x').addEventListener('click',function(){close();btn.focus()});
+  box.addEventListener('keydown',function(e){if(e.key==='Escape'){close();btn.focus()}});
+  document.addEventListener('vn-lang',function(){draw()});
 })();
 </script>
 <script>
