@@ -191,7 +191,9 @@ body.pf-lock{overflow:hidden}
 @media(max-width:600px){.pf-in{padding:18px}.pf-head h3{font-size:28px}.pf-grid{grid-template-columns:repeat(2,1fr)}.pf-view img{max-width:100%;max-height:calc(100% - 160px)}.pf-prev,.pf-next{top:auto;bottom:16px;transform:none}.pf-count{bottom:32px}}
 @media(prefers-reduced-motion:reduce){.pf-grid img,.pf-grid button{transition:none}}
 .cb-btn{position:fixed;right:24px;bottom:100px;z-index:50;width:60px;height:60px;border-radius:50%;background:#3A222D;border:1px solid var(--accent);color:#F0D98F;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.45);transition:transform .25s,box-shadow .3s}
-.cb-btn:hover{transform:scale(1.08);box-shadow:0 0 0 2px rgba(240,217,143,.4),0 0 26px rgba(201,162,75,.6)}
+.cb-btn:hover{transform:scale(1.08);box-shadow:0 0 0 2px rgba(240,217,143,.55),0 0 26px rgba(201,162,75,.85),0 0 60px rgba(201,162,75,.45)}
+.cb-btn::before{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid var(--accent);animation:pulse 2.4s ease-out infinite;animation-delay:1.2s;pointer-events:none}
+.cb-btn[aria-expanded=true]::before{animation:none;opacity:0}
 .cb{position:fixed;right:24px;bottom:100px;z-index:60;width:min(380px,calc(100vw - 32px));height:min(580px,calc(100vh - 124px));display:flex;flex-direction:column;background:#2B1820;border:1px solid var(--accent);border-radius:8px;box-shadow:0 20px 60px rgba(0,0,0,.6);overflow:hidden}
 .cb[hidden]{display:none}
 .cb-head{display:flex;align-items:center;gap:12px;padding:14px 14px 14px 16px;background:#3A222D;border-bottom:1px solid var(--line)}
@@ -219,7 +221,7 @@ body.pf-lock{overflow:hidden}
 .cb-opts button:hover,.cb-opts a:hover{background:var(--accent);color:#2B1820}
 .cb-opts .cb-main{background:var(--accent);color:#2B1820}
 @media(max-width:700px){.cb-btn{right:16px;bottom:88px}.cb{right:8px;left:8px;bottom:8px;width:auto;height:min(620px,calc(100vh - 16px));height:min(620px,calc(100dvh - 16px))}}
-@media(prefers-reduced-motion:reduce){.cb-dots i{animation:none;opacity:.7}.cb-btn,.cb-opts button,.cb-opts a{transition:none}.cb-log{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.cb-btn::before{animation:none;opacity:0}.cb-dots i{animation:none;opacity:.7}.cb-btn,.cb-opts button,.cb-opts a{transition:none}.cb-log{scroll-behavior:auto}}
 </style>
 </head>
 <body>
