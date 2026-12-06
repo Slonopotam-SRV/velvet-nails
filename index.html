@@ -122,12 +122,43 @@ nav a:hover{color:var(--accent);text-shadow:0 0 10px rgba(201,162,75,.65),0 0 22
 .ok .btn{width:auto;text-decoration:none}
 .ok .btn.ghost{background:transparent;color:var(--text);border:1px solid var(--accent)}
 footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
+.hdr-r{display:flex;flex-wrap:wrap;gap:24px;align-items:center}
+.lang{display:flex;border:1px solid var(--accent);border-radius:2px;overflow:hidden}
+.lang button{min-height:44px;min-width:56px;padding:0 14px;border:0;background:transparent;color:#F0D98F;font:inherit;font-weight:800;cursor:pointer;transition:background .25s,color .25s}
+.lang button:hover{background:rgba(201,162,75,.18)}
+.lang button[aria-pressed=true]{background:var(--accent);color:#2B1820;cursor:default}
+.book{display:inline-flex;align-items:center;min-height:44px;margin-top:16px;padding:10px 20px;border:1px solid var(--accent);border-radius:2px;color:#F0D98F;font-weight:600;text-decoration:none;transition:background .25s,color .25s,box-shadow .25s}
+.book:hover{background:var(--accent);color:#2B1820;box-shadow:0 6px 20px rgba(201,162,75,.35)}
+#masters{position:relative}
+#masters::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,#A67C25,#F0D98F 50%,#A67C25)}
+.m-lead{margin:-16px 0 32px;color:var(--muted);max-width:620px}
+.team{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:32px}
+.mcard{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:32px 24px;border:1px solid var(--line);border-radius:4px;background:#3A222D;transition:border-color .3s,box-shadow .3s,transform .35s}
+.mcard:hover{border-color:var(--accent);transform:translateY(-6px);box-shadow:0 0 28px rgba(201,162,75,.25)}
+.mcard img{width:128px;height:128px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);margin-bottom:8px}
+.mcard h3{margin:0;font-family:'Cormorant Garamond',Georgia,serif;font-size:30px;font-weight:600}
+.mcard .spec{margin:0;font-weight:600;color:var(--accent)}
+.mcard p{margin:0;color:var(--muted)}
+.mcard .book{margin-top:auto}
+.contacts .map-wrap{display:block;margin-top:40px}
+.map{display:block;position:relative;height:320px;border-radius:4px;overflow:hidden;background:#2B1820;color:var(--text);text-decoration:none}
+.map svg.streets{position:absolute;inset:0;width:100%;height:100%;display:block}
+.map .pin{position:absolute;left:50%;top:46%;transform:translate(-50%,-100%);filter:drop-shadow(0 6px 10px rgba(0,0,0,.5))}
+.map .bar{position:absolute;left:24px;right:24px;bottom:24px;display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding:16px 20px;background:rgba(43,24,32,.92);border:1px solid var(--line);border-radius:4px}
+.map .bar b{display:block;font-size:18px}
+.map .bar span{color:var(--muted)}
+.map .go{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;background:var(--accent);color:#2B1820 !important;font-weight:600;border-radius:2px;transition:background .25s}
+.map:hover .go{background:#F0D98F}
+@media(prefers-reduced-motion:reduce){.mcard,.book,.lang button{transition:none}}
 </style>
 </head>
 <body>
 <header><div class="wrap">
 <a class="logo" href="#" aria-label="Velvet Nails, на главную"><img src="logo.svg" alt="Velvet Nails" height="76"></a>
-<nav><a href="#services">Услуги</a><a href="#about">О студии</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></nav>
+<div class="hdr-r">
+<nav><a href="#services">Услуги</a><a href="#about">О студии</a><a href="#masters">Мастера</a><a href="#booking">Запись</a><a href="#contacts">Контакты</a></nav>
+<div class="lang" role="group" aria-label="Язык / Тіл"><button type="button" data-lang="ru" aria-pressed="true">РУС</button><button type="button" data-lang="kk" aria-pressed="false">ҚАЗ</button></div>
+</div>
 </div></header>
 
 <main>
@@ -141,12 +172,12 @@ footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
 <section class="block white" id="services"><div class="wrap">
 <h2>Услуги и цены</h2>
 <div class="cards">
-<div class="card"><div class="ph"><img loading="lazy" src="photos/classic.jpg" alt="Классический маникюр"></div><div class="info"><span>Классический маникюр</span><b>4 000 ₸</b></div></div>
-<div class="card"><div class="ph"><img loading="lazy" src="photos/hardware.jpg" alt="Аппаратный маникюр"></div><div class="info"><span>Аппаратный маникюр</span><b>5 000 ₸</b></div></div>
-<div class="card"><div class="ph"><img loading="lazy" src="photos/gel.jpg" alt="Покрытие гель-лаком"></div><div class="info"><span>Покрытие гель-лаком</span><b>7 000 ₸</b></div></div>
-<div class="card"><div class="ph"><img loading="lazy" src="photos/extensions.jpg" alt="Наращивание ногтей"></div><div class="info"><span>Наращивание ногтей</span><b>10 000 ₸</b></div></div>
-<div class="card"><div class="ph"><img loading="lazy" src="photos/design.jpg" alt="Дизайн ногтей"></div><div class="info"><span>Дизайн ногтей</span><b>от 200 ₸ / ноготь</b></div></div>
-<div class="card"><div class="ph"><img loading="lazy" src="photos/pedicure.jpg" alt="Педикюр"></div><div class="info"><span>Педикюр</span><b>8 000 ₸</b></div></div>
+<div class="card"><div class="ph"><img loading="lazy" src="photos/classic.jpg" alt="Классический маникюр"></div><div class="info"><span>Классический маникюр</span><b>4 000 ₸</b></div><a class="book" href="#booking" data-svc="Классический маникюр">Записаться</a></div>
+<div class="card"><div class="ph"><img loading="lazy" src="photos/hardware.jpg" alt="Аппаратный маникюр"></div><div class="info"><span>Аппаратный маникюр</span><b>5 000 ₸</b></div><a class="book" href="#booking" data-svc="Аппаратный маникюр">Записаться</a></div>
+<div class="card"><div class="ph"><img loading="lazy" src="photos/gel.jpg" alt="Покрытие гель-лаком"></div><div class="info"><span>Покрытие гель-лаком</span><b>7 000 ₸</b></div><a class="book" href="#booking" data-svc="Покрытие гель-лаком">Записаться</a></div>
+<div class="card"><div class="ph"><img loading="lazy" src="photos/extensions.jpg" alt="Наращивание ногтей"></div><div class="info"><span>Наращивание ногтей</span><b>10 000 ₸</b></div><a class="book" href="#booking" data-svc="Наращивание ногтей">Записаться</a></div>
+<div class="card"><div class="ph"><img loading="lazy" src="photos/design.jpg" alt="Дизайн ногтей"></div><div class="info"><span>Дизайн ногтей</span><b>от 200 ₸ / ноготь</b></div><a class="book" href="#booking" data-svc="Дизайн ногтей">Записаться</a></div>
+<div class="card"><div class="ph"><img loading="lazy" src="photos/pedicure.jpg" alt="Педикюр"></div><div class="info"><span>Педикюр</span><b>8 000 ₸</b></div><a class="book" href="#booking" data-svc="Педикюр">Записаться</a></div>
 </div>
 </div></section>
 
@@ -165,6 +196,16 @@ footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
 <div class="review"><img class="work" src="photos/review-1.jpg" alt="Нюдовый маникюр" loading="lazy"><div class="body"><p>«Очень аккуратный маникюр, держится уже третью неделю. Мастер внимательная и всё объяснила.»</p><b>Анна</b><small>Пример отзыва</small><div class="master"><img src="photos/master-1.jpg" alt="Мастер Алина" loading="lazy"><div>Ваш мастер<span>Алина</span></div></div></div></div>
 <div class="review"><img class="work" src="photos/review-2.jpg" alt="Дизайн с надписью" loading="lazy"><div class="body"><p>«Уютно и чисто, записалась на удобное время и не ждала ни минуты. Дизайн получился именно такой, как хотела.»</p><b>Мария</b><small>Пример отзыва</small><div class="master"><img src="photos/master-2.jpg" alt="Мастер Дана" loading="lazy"><div>Ваш мастер<span>Дана</span></div></div></div></div>
 <div class="review"><img class="work" src="photos/review-3.jpg" alt="Наращивание, градиент" loading="lazy"><div class="body"><p>«Делала наращивание, форма идеальная. Обязательно приду ещё.»</p><b>Динара</b><small>Пример отзыва</small><div class="master"><img src="photos/master-3.jpg" alt="Мастер Эльвира" loading="lazy"><div>Ваш мастер<span>Эльвира</span></div></div></div></div>
+</div>
+</div></section>
+
+<section class="block" id="masters"><div class="wrap">
+<h2>Наши мастера</h2>
+<p class="m-lead">Выберите мастера и запишитесь к нему напрямую.</p>
+<div class="team">
+<div class="mcard"><img src="photos/master-1.jpg" alt="Мастер Алина" loading="lazy"><h3>Алина</h3><p class="spec">Маникюр и дизайн</p><p>Аккуратная форма, ровное покрытие, бережная работа с кутикулой и дизайн по вашей идее.</p><a class="book" href="#booking" data-master="Алина">Записаться к Алине</a></div>
+<div class="mcard"><img src="photos/master-2.jpg" alt="Мастер Дана" loading="lazy"><h3>Дана</h3><p class="spec">Гель-лак и дизайн</p><p>Стойкое покрытие гель-лаком, рисунки, надписи и френч.</p><a class="book" href="#booking" data-master="Дана">Записаться к Дане</a></div>
+<div class="mcard"><img src="photos/master-3.jpg" alt="Мастер Эльвира" loading="lazy"><h3>Эльвира</h3><p class="spec">Наращивание и педикюр</p><p>Наращивание и коррекция формы, градиенты, аккуратный педикюр.</p><a class="book" href="#booking" data-master="Эльвира">Записаться к Эльвире</a></div>
 </div>
 </div></section>
 
@@ -209,6 +250,13 @@ footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
 <div><h2>Контакты</h2><p>Экибастуз, ул. Примерная, 1</p></div>
 <div><p>Телефон / WhatsApp</p><a class="big" href="tel:+77000000000">+7 (700) 000-00-00</a></div>
 <div><p>Часы работы</p><p>Ежедневно, 10:00–20:00</p></div>
+</div>
+<div class="wrap map-wrap">
+<a class="map" href="https://2gis.kz/ekibastuz/search/Velvet%20Nails" target="_blank" rel="noopener">
+<svg class="streets" aria-hidden="true" viewBox="0 0 1072 320" preserveAspectRatio="xMidYMid slice"><g fill="none" stroke-linecap="round"><path d="M-20 210 C 200 180, 380 260, 620 220 S 960 150, 1100 190" stroke="#3F2A4A" stroke-width="34"/><path d="M-20 90 L 1100 120" stroke="#4A2D3A" stroke-width="16"/><path d="M-20 290 L 1100 270" stroke="#4A2D3A" stroke-width="12"/><path d="M180 -20 L 230 340" stroke="#4A2D3A" stroke-width="14"/><path d="M536 -20 L 520 340" stroke="#5A3646" stroke-width="18"/><path d="M860 -20 L 820 340" stroke="#4A2D3A" stroke-width="12"/><path d="M360 -20 L 380 340 M700 -20 L 690 340 M-20 30 L 1100 50" stroke="#3A222D" stroke-width="8"/></g></svg>
+<svg class="pin" aria-hidden="true" width="44" height="56" viewBox="0 0 24 30"><path d="M12 1a10 10 0 0 0-10 10c0 7.5 10 18 10 18s10-10.5 10-18A10 10 0 0 0 12 1z" fill="#C9A24B"/><circle cx="12" cy="11" r="4" fill="#2B1820"/></svg>
+<div class="bar"><div><b>Velvet Nails</b><span>Экибастуз, ул. Примерная, 1</span></div><span class="go">Открыть в 2ГИС</span></div>
+</a>
 </div></section>
 </main>
 
@@ -219,7 +267,7 @@ footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
 <script>
 (function(){
   if(!('IntersectionObserver' in window)) return;
-  var els=document.querySelectorAll('.hero .wrap > *, h2, .card, .cols > div, .contacts .wrap > div');
+  var els=document.querySelectorAll('.hero .wrap > *, h2, .card, .cols > div, .mcard, .contacts .wrap > div');
   var io=new IntersectionObserver(function(entries){
     entries.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } });
   },{threshold:.15});
@@ -231,12 +279,21 @@ footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
 })();
 </script>
 <script>
+window.VN=(function(){
+  var D={"Velvet Nails, Экибастуз": "Velvet Nails, Екібастұз", "Velvet Nails, на главную": "Velvet Nails, басты бетке", "Услуги": "Қызметтер", "О студии": "Студия туралы", "Мастера": "Шеберлер", "Запись": "Жазылу", "Контакты": "Байланыс", "Маникюр и педикюр в Экибастузе": "Екібастұздағы маникюр және педикюр", "Аккуратные ногти,": "Ұқыпты тырнақтар —", "о которых не нужно думать неделями": "апталар бойы еш алаңдатпайды", "Стерильные инструменты, качественные материалы и мастера, которые слушают ваши пожелания.": "Зарарсыздандырылған құралдар, сапалы материалдар және тілегіңізді тыңдайтын шеберлер.", "Записаться онлайн": "Онлайн жазылу", "Услуги и цены": "Қызметтер мен бағалар", "Записаться": "Жазылу", "Почему выбирают нас": "Неге бізді таңдайды", "Чистота": "Тазалық", "Инструменты проходят обработку после каждого клиента.": "Құралдар әр клиенттен кейін өңделеді.", "Материалы": "Материалдар", "Работаем с проверенными брендами гель-лаков и баз.": "Гель-лак пен базаның сенімді брендтерімен жұмыс істейміз.", "Запись без ожидания": "Күтусіз жазылу", "Приходите в удобное время: мы начинаем вовремя.": "Өзіңізге ыңғайлы уақытта келіңіз: біз уақытында бастаймыз.", "Отзывы": "Пікірлер", "Нюдовый маникюр": "Нюд маникюр", "Дизайн с надписью": "Жазуы бар дизайн", "Наращивание, градиент": "Ұзарту, градиент", "«Очень аккуратный маникюр, держится уже третью неделю. Мастер внимательная и всё объяснила.»": "«Өте ұқыпты маникюр, үшінші апта бойы тұр. Шебер мұқият, бәрін түсіндіріп берді.»", "«Уютно и чисто, записалась на удобное время и не ждала ни минуты. Дизайн получился именно такой, как хотела.»": "«Жайлы әрі таза, ыңғайлы уақытқа жазылып, бір минут та күткен жоқпын. Дизайн дәл өзім қалағандай шықты.»", "«Делала наращивание, форма идеальная. Обязательно приду ещё.»": "«Тырнақ ұзарттым, пішіні мінсіз. Міндетті түрде тағы келемін.»", "Пример отзыва": "Пікір үлгісі", "Ваш мастер": "Сіздің шеберіңіз", "Мастер Алина": "Шебер Алина", "Мастер Дана": "Шебер Дана", "Мастер Эльвира": "Шебер Эльвира", "Наши мастера": "Біздің шеберлер", "Выберите мастера и запишитесь к нему напрямую.": "Шеберді таңдап, оған тікелей жазылыңыз.", "Маникюр и дизайн": "Маникюр және дизайн", "Аккуратная форма, ровное покрытие, бережная работа с кутикулой и дизайн по вашей идее.": "Ұқыпты пішін, біркелкі жабын, кутикуламен абайлап жұмыс және сіздің идеяңыз бойынша дизайн.", "Гель-лак и дизайн": "Гель-лак және дизайн", "Стойкое покрытие гель-лаком, рисунки, надписи и френч.": "Төзімді гель-лак жабыны, суреттер, жазулар және френч.", "Наращивание и педикюр": "Ұзарту және педикюр", "Наращивание и коррекция формы, градиенты, аккуратный педикюр.": "Тырнақ ұзарту және пішінді түзету, градиенттер, ұқыпты педикюр.", "Записаться к Алине": "Алинаға жазылу", "Записаться к Дане": "Данаға жазылу", "Записаться к Эльвире": "Эльвираға жазылу", "Онлайн-запись": "Онлайн жазылу", "Выберите процедуру, мастера и удобное время. Мы подтвердим запись и ждём вас в студии.": "Рәсімді, шеберді және ыңғайлы уақытты таңдаңыз. Біз жазылуды растап, сізді студияда күтеміз.", "Процедура": "Рәсім", "Выберите процедуру": "Рәсімді таңдаңыз", "Мастер": "Шебер", "Любой": "Кез келген", "свободный мастер": "бос шебер", "маникюр, дизайн": "маникюр, дизайн", "гель-лак, дизайн": "гель-лак, дизайн", "наращивание, педикюр": "ұзарту, педикюр", "Ваше имя": "Атыңыз", "Телефон": "Телефон", "Например, Анна": "Мысалы, Анна", "Дата": "Күні", "Время": "Уақыты", "Свободное время": "Бос уақыт", "Сначала выберите дату.": "Алдымен күнді таңдаңыз.", "Запись доступна на 60 дней вперёд.": "Жазылу 60 күн алдын ала ғана қолжетімді.", "Выбрано время: ": "Таңдалған уақыт: ", "Выберите время. Зачёркнутое занято.": "Уақытты таңдаңыз. Сызылғаны бос емес.", "На эту дату свободного времени нет, выберите другой день.": "Бұл күнге бос уақыт жоқ, басқа күнді таңдаңыз.", "Выберите процедуру.": "Рәсімді таңдаңыз.", "Выберите дату записи.": "Жазылу күнін таңдаңыз.", "Выберите время.": "Уақытты таңдаңыз.", "Укажите ваше имя.": "Атыңызды жазыңыз.", "Укажите телефон, чтобы мы могли подтвердить запись.": "Жазылуды растауымыз үшін телефоныңызды жазыңыз.", "Отправить в WhatsApp": "WhatsApp-қа жіберу", "Записаться ещё": "Тағы жазылу", "Экибастуз, ул. Примерная, 1": "Екібастұз, Примерная к-сі, 1", "Телефон / WhatsApp": "Телефон / WhatsApp", "Часы работы": "Жұмыс уақыты", "Ежедневно, 10:00–20:00": "Күн сайын, 10:00–20:00", "Открыть в 2ГИС": "2ГИС-те ашу", "© Velvet Nails, Экибастуз": "© Velvet Nails, Екібастұз", "Записаться через WhatsApp": "WhatsApp арқылы жазылу", "Маникюр, гель-лак, наращивание и педикюр в Экибастузе. Запись по телефону.": "Екібастұзда маникюр, гель-лак, тырнақ ұзарту және педикюр. Телефон арқылы жазылу.", "Классический маникюр": "Классикалық маникюр", "Аппаратный маникюр": "Аппараттық маникюр", "Покрытие гель-лаком": "Гель-лак жабыны", "Наращивание ногтей": "Тырнақ ұзарту", "Дизайн ногтей": "Тырнақ дизайны", "Педикюр": "Педикюр", "от 200 ₸ / ноготь": "200 ₸-ден / бір тырнақ", "Классический маникюр — 4 000 ₸": "Классикалық маникюр — 4 000 ₸", "Аппаратный маникюр — 5 000 ₸": "Аппараттық маникюр — 5 000 ₸", "Покрытие гель-лаком — 7 000 ₸": "Гель-лак жабыны — 7 000 ₸", "Наращивание ногтей — 10 000 ₸": "Тырнақ ұзарту — 10 000 ₸", "Дизайн ногтей — от 200 ₸ / ноготь": "Тырнақ дизайны — 200 ₸-ден / бір тырнақ", "Педикюр — 8 000 ₸": "Педикюр — 8 000 ₸"};
+  var vn={lang:'ru',dict:D};
+  vn.t=function(s){return vn.lang==='kk'&&Object.prototype.hasOwnProperty.call(D,s)?D[s]:s};
+  return vn;
+})();
+</script>
+<script>
 (function(){
   var form=document.getElementById('bform'); if(!form) return;
+  var t=VN.t;
   var MASTERS=['Алина','Дана','Эльвира'], HOURS=[10,11,12,13,14,15,16,17,18,19];
   var $=function(id){return document.getElementById(id)};
   var dateEl=$('b-date'), slotsEl=$('b-slots'), hint=$('b-hint'), err=$('b-err'), ok=$('b-ok');
-  var chosen=null;
+  var chosen=null, lastErr='', lastOk=null;
   function pad(n){return n<10?'0'+n:''+n}
   function iso(d){return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())}
   var now=new Date(); dateEl.min=iso(now);
@@ -250,27 +307,40 @@ footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
     return !busy(d,m,h);
   }
   function master(){return form.elements.master.value}
+  function setErr(m){lastErr=m;err.textContent=m?t(m):''}
   function render(){
     slotsEl.innerHTML='';
     var d=dateEl.value;
-    if(!d||d<dateEl.min||d>dateEl.max){hint.textContent=d?'Запись доступна на 60 дней вперёд.':'Сначала выберите дату.';chosen=null;return}
+    if(!d||d<dateEl.min||d>dateEl.max){hint.textContent=t(d?'Запись доступна на 60 дней вперёд.':'Сначала выберите дату.');chosen=null;return}
     var any=false;
     HOURS.forEach(function(h){
-      var t=pad(h)+':00', b=document.createElement('button');
-      b.type='button'; b.className='slot'; b.textContent=t;
+      var tm=pad(h)+':00', b=document.createElement('button');
+      b.type='button'; b.className='slot'; b.textContent=tm;
       var f=free(d,master(),h); b.disabled=!f; if(f) any=true;
-      b.setAttribute('aria-pressed',String(f&&chosen===t));
-      b.onclick=function(){chosen=t;err.textContent='';render()};
+      b.setAttribute('aria-pressed',String(f&&chosen===tm));
+      b.onclick=function(){chosen=tm;setErr('');render()};
       slotsEl.appendChild(b);
     });
     if(chosen&&!free(d,master(),parseInt(chosen,10))) chosen=null;
-    hint.textContent=any?(chosen?'Выбрано время: '+chosen:'Выберите время. Зачёркнутое занято.'):'На эту дату свободного времени нет, выберите другой день.';
+    hint.textContent=any?(chosen?t('Выбрано время: ')+chosen:t('Выберите время. Зачёркнутое занято.')):t('На эту дату свободного времени нет, выберите другой день.');
   }
-  dateEl.addEventListener('input',function(){chosen=null;err.textContent='';render()});
+  dateEl.addEventListener('input',function(){chosen=null;setErr('');render()});
   form.addEventListener('change',function(e){if(e.target.name==='master'){render()}});
   render();
-  function fmt(d){var p=d.split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString('ru-RU',{weekday:'long',day:'numeric',month:'long'})}
+  function fmt(d){var p=d.split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString(VN.lang==='kk'?'kk-KZ':'ru-RU',{weekday:'long',day:'numeric',month:'long'})}
   function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function showOk(b){
+    var kk=VN.lang==='kk', svc=t(b.svc), price=t(b.price);
+    var text=kk
+      ?'Сәлеметсіз бе! Velvet Nails-ке жазылғым келеді.\nРәсім: '+svc+'\nШебер: '+b.m+'\nКүні: '+fmt(b.d)+', '+b.time+'\nАты: '+b.name+'\nТелефон: '+b.phone
+      :'Здравствуйте! Хочу записаться в Velvet Nails.\nПроцедура: '+svc+'\nМастер: '+b.m+'\nДата: '+fmt(b.d)+', '+b.time+'\nИмя: '+b.name+'\nТелефон: '+b.phone;
+    var head=kk?esc(b.name)+', сіз жазылдыңыз!':'Вы записаны, '+esc(b.name)+'!';
+    var sub=kk?'Біз '+esc(b.phone)+' нөміріне қоңырау шалып, уақытты растаймыз.':'Мы позвоним по номеру '+esc(b.phone)+' и подтвердим время.';
+    ok.innerHTML='<div class="ok"><h3>'+head+'</h3><p style="margin:0;color:var(--muted)">'+sub+'</p>'
+      +'<dl><dt>'+t('Процедура')+'</dt><dd>'+esc(svc)+' · '+esc(price)+'</dd><dt>'+t('Мастер')+'</dt><dd>'+esc(b.m)+'</dd><dt>'+t('Дата')+'</dt><dd>'+esc(fmt(b.d))+'</dd><dt>'+t('Время')+'</dt><dd>'+b.time+'</dd></dl>'
+      +'<div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/77000000000?text='+encodeURIComponent(text)+'">'+t('Отправить в WhatsApp')+'</a><button class="btn ghost" type="button" id="b-again">'+t('Записаться ещё')+'</button></div></div>';
+    $('b-again').onclick=function(){form.reset();chosen=null;lastOk=null;setErr('');form.hidden=false;ok.hidden=true;render();form.scrollIntoView({behavior:'smooth',block:'start'})};
+  }
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var sel=form.elements.service, name=form.elements.name.value.trim(), phone=form.elements.phone.value.trim(), d=dateEl.value;
@@ -281,18 +351,54 @@ footer{padding:24px 0;text-align:center;color:var(--muted);font-size:14px}
     else if(!chosen) msg='Выберите время.';
     else if(name.length<2) msg='Укажите ваше имя.';
     else if(digits.length<10) msg='Укажите телефон, чтобы мы могли подтвердить запись.';
-    if(msg){err.textContent=msg;return}
+    if(msg){setErr(msg);return}
     var h=parseInt(chosen,10), m=master();
     if(m==='any'){m=MASTERS.filter(function(x){return !busy(d,x,h)})[0]}
-    var price=sel.options[sel.selectedIndex].getAttribute('data-price');
-    var text='Здравствуйте! Хочу записаться в Velvet Nails.\nПроцедура: '+sel.value+'\nМастер: '+m+'\nДата: '+fmt(d)+', '+chosen+'\nИмя: '+name+'\nТелефон: '+phone;
-    ok.innerHTML='<div class="ok"><h3>Вы записаны, '+esc(name)+'!</h3><p style="margin:0;color:var(--muted)">Мы позвоним по номеру '+esc(phone)+' и подтвердим время.</p>'
-      +'<dl><dt>Процедура</dt><dd>'+esc(sel.value)+' · '+esc(price)+'</dd><dt>Мастер</dt><dd>'+esc(m)+'</dd><dt>Дата</dt><dd>'+esc(fmt(d))+'</dd><dt>Время</dt><dd>'+chosen+'</dd></dl>'
-      +'<div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/77000000000?text='+encodeURIComponent(text)+'">Отправить в WhatsApp</a><button class="btn ghost" type="button" id="b-again">Записаться ещё</button></div></div>';
+    lastOk={svc:sel.value,price:sel.options[sel.selectedIndex].getAttribute('data-price'),m:m,d:d,time:chosen,name:name,phone:phone};
+    showOk(lastOk);
     form.hidden=true; ok.hidden=false;
-    $('b-again').onclick=function(){form.reset();chosen=null;err.textContent='';form.hidden=false;ok.hidden=true;render();form.scrollIntoView({behavior:'smooth',block:'start'})};
     ok.scrollIntoView({behavior:'smooth',block:'center'});
   });
+  // quick booking from service and master buttons
+  document.querySelectorAll('.book[data-svc]').forEach(function(a){a.addEventListener('click',function(){
+    form.elements.service.value=a.getAttribute('data-svc'); setErr(''); if(form.hidden){$('b-again').click()}
+  })});
+  document.querySelectorAll('.book[data-master]').forEach(function(a){a.addEventListener('click',function(){
+    if(form.hidden){$('b-again').click()}
+    var v=a.getAttribute('data-master');
+    Array.prototype.forEach.call(form.elements.master,function(r){r.checked=(r.value===v)});
+    setErr(''); render();
+  })});
+  document.addEventListener('vn-lang',function(){render(); if(lastErr) setErr(lastErr); if(lastOk&&!ok.hidden) showOk(lastOk)});
+})();
+</script>
+<script>
+(function(){
+  var D=VN.dict, texts=[], attrs=[];
+  function walk(n){
+    if(n.nodeType===3){var s=n.nodeValue.trim(); if(s&&D[s]) texts.push({n:n,ru:n.nodeValue,key:s}); return}
+    if(n.nodeType!==1||n.tagName==='SCRIPT'||n.tagName==='STYLE') return;
+    ['alt','aria-label','placeholder'].forEach(function(a){var v=n.getAttribute(a); if(v&&D[v]) attrs.push({el:n,a:a,ru:v})});
+    for(var c=n.firstChild;c;c=c.nextSibling) walk(c);
+  }
+  walk(document.body);
+  var meta=document.querySelector('meta[name=description]'), metaRu=meta?meta.content:'', titleRu=document.title;
+  var btns=document.querySelectorAll('.lang button');
+  function apply(lang){
+    VN.lang=lang; var kk=lang==='kk';
+    texts.forEach(function(x){x.n.nodeValue=kk?x.ru.replace(x.key,D[x.key]):x.ru});
+    attrs.forEach(function(x){x.el.setAttribute(x.a,kk?D[x.ru]:x.ru)});
+    document.documentElement.lang=kk?'kk':'ru';
+    document.title=kk&&D[titleRu]?D[titleRu]:titleRu;
+    if(meta) meta.content=kk&&D[metaRu]?D[metaRu]:metaRu;
+    btns.forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-lang')===lang))});
+    try{localStorage.setItem('vn-lang',lang)}catch(e){}
+    document.dispatchEvent(new Event('vn-lang'));
+  }
+  btns.forEach(function(b){b.addEventListener('click',function(){apply(b.getAttribute('data-lang'))})});
+  var start='ru';
+  try{var q=new URLSearchParams(location.search).get('lang'); if(q==='kk'||q==='ru') start=q; else if(localStorage.getItem('vn-lang')==='kk') start='kk'}catch(e){}
+  if(start!=='ru') apply(start);
 })();
 </script>
 </body>
