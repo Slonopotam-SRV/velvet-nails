@@ -123,6 +123,9 @@ nav a:hover{color:var(--accent);text-shadow:0 0 10px rgba(201,162,75,.65),0 0 22
 .masters small{display:block;color:var(--muted);font-size:12px}
 .masters label:has(input:checked){border-color:var(--accent);box-shadow:0 0 0 1px var(--accent),0 0 22px rgba(201,162,75,.35)}
 .masters label:has(input:focus-visible){outline:2px solid var(--accent);outline-offset:2px}
+.m-hint{min-height:20px;margin:10px 0 0;color:var(--muted);font-size:14px}
+.m-hint b{color:#F0D98F}
+.masters label.off{opacity:.38;cursor:not-allowed;transform:none;border-color:var(--line);box-shadow:none}
 .slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
 .slot{padding:12px 0;background:#3A222D;color:var(--text);border:1px solid var(--line);border-radius:3px;font:inherit;font-weight:600;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
 .slot:hover:not(:disabled){border-color:var(--accent)}
@@ -374,7 +377,7 @@ body.pf-lock{overflow:hidden}
 <label><input type="radio" name="master" value="Алина"><img src="photos/master-1.jpg" alt=""><span>Алина<small>маникюр, дизайн</small></span></label>
 <label><input type="radio" name="master" value="Дана"><img src="photos/master-2.jpg" alt=""><span>Дана<small>гель-лак, дизайн</small></span></label>
 <label><input type="radio" name="master" value="Эльвира"><img src="photos/master-3.jpg" alt=""><span>Эльвира<small>наращивание, педикюр</small></span></label>
-</div></fieldset>
+</div><p class="m-hint" id="b-mhint" aria-live="polite"></p></fieldset>
 <div class="bk-row"><fieldset><label class="t" for="b-name">Ваше имя</label><input type="text" id="b-name" name="name" autocomplete="given-name" placeholder="Например, Анна"></fieldset>
 <fieldset><label class="t" for="b-phone">Телефон</label><input type="tel" id="b-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 700 000 00 00"></fieldset></div>
 </div>
@@ -461,6 +464,27 @@ window.VN=(function(){
   var form=document.getElementById('bform'); if(!form) return;
   var t=VN.t;
   var MASTERS=['Алина','Дана','Эльвира'], HOURS=[10,11,12,13,14,15,16,17,18,19];
+  var SKILLS={'Алина':['Классический маникюр','Аппаратный маникюр','Дизайн ногтей'],'Дана':['Покрытие гель-лаком','Дизайн ногтей'],'Эльвира':['Наращивание ногтей','Педикюр']};
+  var fallback=null;
+  function pool(){var s=form.elements.service.value; return s?MASTERS.filter(function(m){return SKILLS[m].indexOf(s)>=0}):MASTERS}
+  function radios(){return [].slice.call(form.querySelectorAll('input[name=master]'))}
+  function mhint(){
+    var el=document.getElementById('b-mhint'); if(!el) return;
+    var s=form.elements.service.value, kk=VN.lang==='kk';
+    if(fallback){el.innerHTML=kk?'<b>'+fallback+'</b> бұл рәсімді жасамайды, сондықтан кез келген бос шебер таңдалды.':'<b>'+fallback+'</b> не делает эту процедуру, поэтому выбран любой свободный мастер.';return}
+    if(!s){el.textContent='';return}
+    var p=pool(), many=p.length>1;
+    el.innerHTML=(kk?(many?'Бұл рәсімді жасайтын шеберлер: ':'Бұл рәсімді жасайтын шебер: '):(many?'Эту процедуру делают: ':'Эту процедуру делает: '))+'<b>'+p.join(', ')+'</b>';
+  }
+  function sync(){
+    var p=pool(); fallback=null;
+    radios().forEach(function(r){
+      if(r.value==='any') return;
+      var off=p.indexOf(r.value)<0; r.disabled=off; r.closest('label').classList.toggle('off',off);
+      if(off&&r.checked){fallback=r.value; r.checked=false; form.querySelector('input[name=master][value=any]').checked=true}
+    });
+    mhint();
+  }
   var $=function(id){return document.getElementById(id)};
   var dateEl=$('b-date'), slotsEl=$('b-slots'), hint=$('b-hint'), err=$('b-err'), ok=$('b-ok');
   var chosen=null, lastErr='', lastOk=null;
@@ -469,11 +493,12 @@ window.VN=(function(){
   var now=new Date(); dateEl.min=iso(now);
   var mx=new Date(now); mx.setDate(mx.getDate()+60); dateEl.max=iso(mx);
   function hash(s){var h=0;for(var i=0;i<s.length;i++){h=(h*31+s.charCodeAt(i))>>>0}return h}
-  function busy(d,m,h){return hash(d+'|'+m+'|'+h)%100<22}
+  function mix(h){h^=h>>>16;h=Math.imul(h,0x45d9f3b);h^=h>>>16;h=Math.imul(h,0x45d9f3b);h^=h>>>16;return h>>>0}
+  function busy(d,m,h){return mix(hash(d+'|'+m+'|'+h))%100<22}
   function past(d,h){var n=new Date();return d===iso(n)&&h<=n.getHours()}
   function free(d,m,h){
     if(past(d,h)) return false;
-    if(m==='any') return MASTERS.some(function(x){return !busy(d,x,h)});
+    if(m==='any') return pool().some(function(x){return !busy(d,x,h)});
     return !busy(d,m,h);
   }
   function master(){return form.elements.master.value}
@@ -495,8 +520,8 @@ window.VN=(function(){
     hint.textContent=any?(chosen?t('Выбрано время: ')+chosen:t('Выберите время. Зачёркнутое занято.')):t('На эту дату свободного времени нет, выберите другой день.');
   }
   dateEl.addEventListener('input',function(){chosen=null;setErr('');render()});
-  form.addEventListener('change',function(e){if(e.target.name==='master'){render()}});
-  render();
+  form.addEventListener('change',function(e){if(e.target.name==='master'){fallback=null;mhint();render()} if(e.target.name==='service'){sync();render()}});
+  sync(); render();
   function fmt(d){var p=d.split('-');return new Date(+p[0],+p[1]-1,+p[2]).toLocaleDateString(VN.lang==='kk'?'kk-KZ':'ru-RU',{weekday:'long',day:'numeric',month:'long'})}
   function esc(s){return s.replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
   function showOk(b){
@@ -510,7 +535,7 @@ window.VN=(function(){
       +'<p class="ok-demo"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg><span>'+t('Это демо-сайт: запись никуда не отправляется, салон вымышленный.')+'</span></p>'
       +'<dl><dt>'+t('Процедура')+'</dt><dd>'+esc(svc)+' · '+esc(price)+'</dd><dt>'+t('Мастер')+'</dt><dd>'+esc(b.m)+'</dd><dt>'+t('Дата')+'</dt><dd>'+esc(fmt(b.d))+'</dd><dt>'+t('Время')+'</dt><dd>'+b.time+'</dd></dl>'
       +'<div class="acts"><a class="btn" target="_blank" rel="noopener" href="https://wa.me/77000000000?text='+encodeURIComponent(text)+'">'+t('Отправить в WhatsApp')+'</a><button class="btn ghost" type="button" id="b-again">'+t('Записаться ещё')+'</button></div></div>';
-    $('b-again').onclick=function(){form.reset();chosen=null;lastOk=null;setErr('');form.hidden=false;ok.hidden=true;render();form.scrollIntoView({behavior:'smooth',block:'start'})};
+    $('b-again').onclick=function(){form.reset();chosen=null;lastOk=null;setErr('');sync();form.hidden=false;ok.hidden=true;render();form.scrollIntoView({behavior:'smooth',block:'start'})};
   }
   form.addEventListener('submit',function(e){
     e.preventDefault();
@@ -524,7 +549,7 @@ window.VN=(function(){
     else if(digits.length<10) msg='Укажите телефон, чтобы мы могли подтвердить запись.';
     if(msg){setErr(msg);return}
     var h=parseInt(chosen,10), m=master();
-    if(m==='any'){m=MASTERS.filter(function(x){return !busy(d,x,h)})[0]}
+    if(m==='any'){m=pool().filter(function(x){return !busy(d,x,h)})[0]}
     lastOk={svc:sel.value,price:sel.options[sel.selectedIndex].getAttribute('data-price'),m:m,d:d,time:chosen,name:name,phone:phone};
     showOk(lastOk);
     form.hidden=true; ok.hidden=false;
@@ -532,15 +557,16 @@ window.VN=(function(){
   });
   // quick booking from service and master buttons
   document.querySelectorAll('.book[data-svc]').forEach(function(a){a.addEventListener('click',function(){
-    form.elements.service.value=a.getAttribute('data-svc'); setErr(''); if(form.hidden){$('b-again').click()}
+    if(form.hidden){$('b-again').click()} form.elements.service.value=a.getAttribute('data-svc'); setErr(''); sync(); render();
   })});
   document.querySelectorAll('.book[data-master]').forEach(function(a){a.addEventListener('click',function(){
     if(form.hidden){$('b-again').click()}
     var v=a.getAttribute('data-master');
-    Array.prototype.forEach.call(form.elements.master,function(r){r.checked=(r.value===v)});
-    setErr(''); render();
+    if(form.elements.service.value&&SKILLS[v].indexOf(form.elements.service.value)<0){form.elements.service.value='';sync()}
+    radios().forEach(function(r){r.checked=(r.value===v)});
+    fallback=null; mhint(); setErr(''); render();
   })});
-  document.addEventListener('vn-lang',function(){render(); if(lastErr) setErr(lastErr); if(lastOk&&!ok.hidden) showOk(lastOk)});
+  document.addEventListener('vn-lang',function(){mhint(); render(); if(lastErr) setErr(lastErr); if(lastOk&&!ok.hidden) showOk(lastOk)});
 })();
 </script>
 <script>
