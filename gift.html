@@ -190,7 +190,7 @@ footer a{color:var(--gold2);font-weight:700}
 <section class="blk" id="about">
 <div class="ico" style="right:7%;top:70px" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="24" y="6" width="16" height="16" rx="3"/><path d="M27 22h10v6H27z"/><path d="M20 28h24a4 4 0 0 1 4 4v22a4 4 0 0 1-4 4H20a4 4 0 0 1-4-4V32a4 4 0 0 1 4-4z"/><path d="M22 40h20"/></svg><b>лак</b></div>
 <div class="wrap">
-<h2 class="big rv">Маникюр <img class="inl" src="photos/portfolio/alina/manicure-4-thumb.webp" alt="" width="400" height="400"> твоей<br>мечты</h2>
+<h2 class="big rv">Маникюр <img class="inl" src="photos/portfolio/alina/manicure-4-thumb.webp" alt="" width="400" height="400" loading="lazy"> твоей<br>мечты</h2>
 <p class="lead rv">Любая услуга салона на выбор: маникюр, гель-лак, наращивание или педикюр. Без спешки и с заботой.</p>
 <div class="btns rv"><a class="pill" href="#order">Выбрать номинал</a><a class="pill ghost" href="#inside">Что внутри</a></div>
 </div>
@@ -199,7 +199,7 @@ footer a{color:var(--gold2);font-weight:700}
 <section class="blk" id="inside">
 <div class="ico hide-m" style="left:5%;top:30px" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M14 52 48 10a4 4 0 0 1 6 5L20 57z"/><path d="M40 20l6 5M34 28l6 5M28 36l6 5"/></svg><b>пилочка</b></div>
 <div class="wrap">
-<h2 class="big rv">Что внутри <img class="inl" src="photos/portfolio/dana/design-3-thumb.webp" alt="" width="400" height="400"> конверта</h2>
+<h2 class="big rv">Что внутри <img class="inl" src="photos/portfolio/dana/design-3-thumb.webp" alt="" width="400" height="400" loading="lazy"> конверта</h2>
 <div class="stats">
 <div class="stat rv"><div class="n">6</div><p>услуг на выбор: от классики до наращивания</p></div>
 <div class="stat rv"><div class="n">3</div><p>мастера, у каждой своё направление</p></div>
@@ -232,7 +232,7 @@ footer a{color:var(--gold2);font-weight:700}
 <section class="blk" id="day">
 <div class="ico" style="right:6%;top:40px" aria-hidden="true"><svg viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="32" cy="24" rx="16" ry="18"/><path d="M32 42v14M24 56h16"/><path d="M24 18a8 8 0 0 1 6-6"/></svg><b>зеркальце</b></div>
 <div class="wrap">
-<h2 class="big rv">Твой день <img class="inl" src="photos/before-after/manicure-after.webp" alt="" width="1200" height="675"> красоты</h2>
+<h2 class="big rv">Твой день <img class="inl" src="photos/before-after/manicure-after.webp" alt="" width="1200" height="675" loading="lazy"> красоты</h2>
 <div class="day">
 <div class="step rv"><div class="ph"><img src="photos/pedicure.webp" alt="Уютное кресло в салоне" loading="lazy" width="720" height="540"></div><div><div class="t">Шаг 1</div><h3>Встречаем с чаем</h3><p>Приходишь в удобное время, устраиваешься в мягком кресле. Никакой очереди.</p></div></div>
 <div class="step rv"><div class="ph"><img src="photos/gel.webp" alt="Выбор цвета покрытия" loading="lazy" width="720" height="540"></div><div><div class="t">Шаг 2</div><h3>Выбираем цвет</h3><p>Мастер поможет подобрать оттенок и форму, которые подойдут именно тебе.</p></div></div>
@@ -294,7 +294,11 @@ footer a{color:var(--gold2);font-weight:700}
     cur=i;
   }
   load(0); if(reduce){want=N-1;load(N-1)}
-  window.addEventListener('load',function(){for(var i=1;i<N;i++)load(i)});
+  var next=1;
+  function pump(){var k=0;while(next<N&&k<4){load(next++);k++} if(next<N)(window.requestIdleCallback||function(f){setTimeout(f,60)})(pump,{timeout:400})}
+  var started=false; function start(){if(started)return;started=true;pump()}
+  window.addEventListener('scroll',start,{once:true,passive:true});
+  window.addEventListener('load',function(){setTimeout(start,2500)});
   var txt=document.getElementById('envTxt'),end=document.getElementById('envEnd'),hint=document.getElementById('hint'),prog=document.getElementById('prog'),top=document.getElementById('top');
   function onScroll(){
     var r=env.getBoundingClientRect(),total=env.offsetHeight-window.innerHeight;
